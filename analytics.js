@@ -59,11 +59,20 @@
       else if (href.indexOf('radar') > -1) cta = 'radar';
       else if (href.indexOf('sube-tu-musica') > -1) cta = 'sube_tu_musica';
       if (!cta) return;
-      ev('cta_click', { cta_id: cta, texto: (a.textContent || '').trim().slice(0, 40) }, 'CTAClick');
+      // 29-nov-2026 (paso 0 de medición): hasta hoy todos los botones del DM salían como `dm_instagram` y no se
+      // distinguía el de la cabecera fija de los de la página. Ahora el DM lleva su UBICACIÓN en el propio cta_id
+      // (`dm_instagram_cabecera`, `dm_instagram_servicios`, `dm_instagram_cierre`…), porque `cta_id` ya está registrado
+      // como dimensión en GA4 y un parámetro nuevo no saldría en los informes sin registrarlo a mano.
+      // Para comparar con lo anterior al 29-nov se suman todos los que empiezan por `dm_instagram`.
+      // El resto de botones mantiene su id de siempre; la ubicación va además en `ubicacion` (sin registrar).
+      var lugar = ubicacion(a);
+      if (cta === 'dm_instagram') cta = 'dm_instagram_' + lugar;
+      ev('cta_click', { cta_id: cta, ubicacion: lugar, texto: (a.textContent || '').trim().slice(0, 40) }, 'CTAClick');
       // 24-nov-2026 (Macuto: «sí, añádelo»): desde el 23-nov el contacto de la web es el DM de Instagram, no un formulario,
       // así que su clic es la CONVERSIÓN de la web. Evento propio para marcarlo como evento clave en GA4 («contacto_instagram»)
       // y «Contact» (evento estándar) en Meta, para optimizar anuncios a contactos. La página sale sola en GA4 (pagePath).
-      if (cta === 'dm_instagram') ev('contacto_instagram', {}, 'Contact', true);
+      // El nombre del evento NO cambia (es el evento clave): la ubicación va en un parámetro.
+      if (cta.indexOf('dm_instagram') === 0) ev('contacto_instagram', { ubicacion: lugar }, 'Contact', true);
     }, true);
 
     // 2) Formularios Tally: cargado y ENVIADO (la conversión de verdad)
@@ -96,11 +105,37 @@
     secciones();
   }
 
+  // Nombres de las secciones sin id (los mismos para `seccion_vista` y para la ubicación de los botones).
+  var NOMBRES_SEC = { 'stats-band': 'cifras', 'final': 'cierre', 'hero': 'arriba' };
+
+  // Dónde está un enlace dentro de la página, subiendo por sus contenedores:
+  // cabecera fija · pie · arriba (héroe) · cta_articulo (caja final del RADAR) · texto (dentro del artículo) ·
+  // faq (de un artículo) · cierre (caja final de las páginas de ciudad) · la sección (su id, o su nombre de
+  // NOMBRES_SEC) · contenido (dentro de <main>, sin sección con nombre) · otro.
+  function ubicacion(a) {
+    for (var el = a; el && el !== document.body; el = el.parentElement) {
+      var cl = el.classList;
+      if (!cl) continue;
+      if (el.tagName === 'NAV' && cl.contains('site')) return 'cabecera';
+      if (el.tagName === 'FOOTER') return 'pie';
+      if (cl.contains('rx-cta')) return 'cta_articulo';
+      if (cl.contains('article-body')) return 'texto';
+      if (cl.contains('faq-art')) return 'faq';
+      if (cl.contains('caso-cierre')) return 'cierre';   // caja final de /mexico/ y /miami/
+      if (el.tagName === 'SECTION' || el.tagName === 'HEADER') {
+        if (el.id) return el.id;
+        for (var c in NOMBRES_SEC) { if (cl.contains(c)) return NOMBRES_SEC[c]; }
+      }
+      if (el.tagName === 'MAIN') return 'contenido';    // cuerpo de una página sin secciones con nombre
+    }
+    return 'otro';
+  }
+
   function secciones() {
     var p = location.pathname;
     if (p !== '/' && p !== '/index.html') return;
     if (!('IntersectionObserver' in window)) return;
-    var nombres = { 'stats-band': 'cifras', 'final': 'cierre', 'hero': 'arriba' };
+    var nombres = NOMBRES_SEC;
     var els = document.querySelectorAll('header.hero, section');
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
