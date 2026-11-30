@@ -225,7 +225,7 @@
     else if (SP.reserva_url && !SP.desde_dia15) ses = '<p class="ct-small ct-mut">Elige día y hora ' + esc(SP.ventana) + '.</p><a class="ct-btn" href="' + esc(SP.reserva_url) + '" target="_blank" rel="noopener">Reservar mi sesión</a>';
     else ses = '<p class="ct-small">Tu label manager te escribirá' + (SP.limite_contacto ? ' como tarde el <b>' + esc(SP.limite_contacto) + '</b>' : '') + ' para proponerte fechas ' + esc(SP.ventana) + '. La sesión dura unos ' + SP.minutos + ' minutos por videollamada.</p>';
     if (SP.puede_empezar_ya && !SP.onboarding_hecho) {
-      ses += '<div class="ct-card ct-sub"><p class="ct-small">¿Te apetece empezar antes? Podemos agendar tu onboarding en cuanto llegue tu pago.</p>' +
+      ses += '<div class="ct-card ct-sub"><p class="ct-small">' + (PG.pagado ? '¿Te apetece empezar antes? Te proponemos las primeras fechas libres.' : '¿Te apetece empezar antes? Podemos agendar tu onboarding en cuanto llegue tu pago.') + '</p>' +
         '<label class="ct-chk"><input type="checkbox" id="ya-chk"> <span><b>' + esc(SP.empezar_ya_titulo || SP.texto_empezar_ya) + '</b>' +
         (SP.empezar_ya_detalle ? '<br><span class="ct-small ct-mut">' + esc(SP.empezar_ya_detalle) + '</span>' : '') + '</span></label>' +
         '<button type="button" class="ct-btn sec" id="ya-go" disabled>Empezar ya</button><p id="ya-msg" class="ct-small"></p></div>';
