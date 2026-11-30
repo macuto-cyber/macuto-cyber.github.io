@@ -1,0 +1,12 @@
+/* Pie de la portada (30-nov-2026, pedido de Macuto): «Macuto Music» a todo el ancho del contenido
+   (antes 82 % en escritorio y 33 px en móvil) y el texto de «quiénes somos» al tamaño de los textos
+   de la web (antes 23 px). Fichero propio para no tocar portada.css ni styles.css (los edita otra sesión).
+   Se carga después de portada.css, solo en index.html. */
+/* la firma mide ~7,9 veces su cuerpo de ancho: con /8 llena el contenido sin salirse */
+footer.site .pie__firma{font-size:min(calc((100vw - 56px) / 8),calc(1144px / 8))}
+footer.site .pie__quien{font:400 1.0625rem/1.6 'Inter','Inter Reserva',system-ui,sans-serif!important;
+  max-width:46ch!important;letter-spacing:0;color:#cdc6e3}
+footer.site .pie__nav a{font-size:1rem}
+@media(max-width:760px){
+  footer.site .pie__quien{font-size:1rem!important}
+}
