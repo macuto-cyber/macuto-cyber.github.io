@@ -55,6 +55,9 @@
       var cta = null;
       if (href.indexOf('solicitud') > -1) cta = 'solicita_acceso';
       else if (href.indexOf('ig.me/m/macutomusic') > -1) cta = 'dm_instagram';  // 23-nov-2026: el botón público lleva al DM
+      // 29-nov-2026 (Macuto: «que cuente en los 2 lados»): los botones de contacto llevan al PERFIL de Instagram
+      // (instagram.com/macutomusic/). Solo la cuenta propia: otros perfiles de instagram.com no cuentan.
+      else if (/instagram\.com\/macutomusic\/?([?#]|$)/i.test(href)) cta = 'perfil_instagram';
       else if (href.indexOf('envia-tu-cancion') > -1) cta = 'envia_tu_cancion';
       else if (href.indexOf('radar') > -1) cta = 'radar';
       else if (href.indexOf('sube-tu-musica') > -1) cta = 'sube_tu_musica';
@@ -66,13 +69,16 @@
       // Para comparar con lo anterior al 29-nov se suman todos los que empiezan por `dm_instagram`.
       // El resto de botones mantiene su id de siempre; la ubicación va además en `ubicacion` (sin registrar).
       var lugar = ubicacion(a);
-      if (cta === 'dm_instagram') cta = 'dm_instagram_' + lugar;
+      var esPerfil = cta === 'perfil_instagram';
+      if (cta === 'dm_instagram' || esPerfil) cta = cta + '_' + lugar;
       ev('cta_click', { cta_id: cta, ubicacion: lugar, texto: (a.textContent || '').trim().slice(0, 40) }, 'CTAClick');
       // 24-nov-2026 (Macuto: «sí, añádelo»): desde el 23-nov el contacto de la web es el DM de Instagram, no un formulario,
       // así que su clic es la CONVERSIÓN de la web. Evento propio para marcarlo como evento clave en GA4 («contacto_instagram»)
       // y «Contact» (evento estándar) en Meta, para optimizar anuncios a contactos. La página sale sola en GA4 (pagePath).
       // El nombre del evento NO cambia (es el evento clave): la ubicación va en un parámetro.
-      if (cta.indexOf('dm_instagram') === 0) ev('contacto_instagram', { ubicacion: lugar }, 'Contact', true);
+      // 29-nov-2026: el clic al PERFIL también es conversión, con el MISMO evento clave (`contacto_instagram` / `Contact`)
+      // y `destino` = perfil | dm. Para comparar con lo anterior se suman los cta_id `dm_instagram*` y `perfil_instagram*`.
+      if (cta.indexOf('dm_instagram') === 0 || esPerfil) ev('contacto_instagram', { ubicacion: lugar, destino: esPerfil ? 'perfil' : 'dm' }, 'Contact', true);
     }, true);
 
     // 2) Formularios Tally: cargado y ENVIADO (la conversión de verdad)
@@ -106,7 +112,7 @@
   }
 
   // Nombres de las secciones sin id (los mismos para `seccion_vista` y para la ubicación de los botones).
-  var NOMBRES_SEC = { 'stats-band': 'cifras', 'final': 'cierre', 'hero': 'arriba' };
+  var NOMBRES_SEC = { 'stats-band': 'cifras', 'final': 'cierre', 'hero': 'arriba', 'mq-cta': 'invitacion' };  // mq-cta: invitación final de la maqueta (29-nov-2026)
 
   // Dónde está un enlace dentro de la página, subiendo por sus contenedores:
   // cabecera fija · pie · arriba (héroe) · cta_articulo (caja final del RADAR) · texto (dentro del artículo) ·
@@ -118,6 +124,7 @@
       if (!cl) continue;
       if (el.tagName === 'NAV' && cl.contains('site')) return 'cabecera';
       if (el.tagName === 'FOOTER') return 'pie';
+      if (cl.contains('mq-barra')) return 'barra_fija';   // 29-nov-2026: barra fija del móvil (maqueta de portada)
       if (cl.contains('rx-cta')) return 'cta_articulo';
       if (cl.contains('article-body')) return 'texto';
       if (cl.contains('faq-art')) return 'faq';

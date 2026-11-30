@@ -1,0 +1,213 @@
+/* Maqueta «portada según el tráfico» (29-nov-2026). Solo para ~/Web/maqueta_trafico. Marca: #5E17EB, Poppins + Inter. */
+/* Invitación: a toda anchura. 30-nov (Macuto): las 3 franjas a todo el ancho (Visión, invitación y pie) en NEGRO,
+   «nada de morado oscuro»; fuera el resplandor morado y el «mm» que se dibujaba. Solo el botón es enlace (PERFIL de Instagram). */
+.mq-cta{position:relative;overflow:hidden;isolation:isolate;background:#000;color:#fff;
+  padding:clamp(72px,10vw,120px) 0;text-align:center}
+.vision{background:#000}
+footer.site{--pie-tinta:#000}
+/* Marca de fondo de TODA la página (30-nov, Macuto): el «mm» macizo, muy tenue y a la deriva lenta, como capa que
+   nunca impide leer (opacidad ≤ 6 %, sin clics). Va por encima de los fondos de sección para verse también en lo negro. */
+.mq-marca{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mq-marca svg{width:min(1500px,135vw);height:auto;fill:none;opacity:.055;
+  animation:mq-deriva 46s ease-in-out infinite alternate;will-change:transform}
+.mq-marca path{stroke:#7c4dff;stroke-width:60;stroke-linecap:round;stroke-linejoin:round}
+@keyframes mq-deriva{0%{transform:translate(-9%,-6%) rotate(-5deg) scale(1)}50%{transform:translate(4%,5%) rotate(1deg) scale(1.06)}
+  100%{transform:translate(10%,-3%) rotate(4deg) scale(.97)}}
+@media(max-width:700px){.mq-marca svg{width:190vw;opacity:.05}}
+@media(prefers-reduced-motion:reduce){.mq-marca svg{animation:none}}
+.mq-cta__in{position:relative}
+.mq-cta__k{display:block;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9b8f5;margin-bottom:12px}
+.mq-cta .mq-cta__t{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(1.9rem,5.4vw,3.6rem);line-height:1.15;
+  letter-spacing:-.01em;max-width:20ch;margin:0 auto 14px;color:#fff}
+.mq-cta__s{margin:0 auto 32px;max-width:40ch;color:#cdc6e3;line-height:1.5;font-size:clamp(1.05rem,2vw,1.3rem)}
+/* 30-nov (Macuto: «en proporción a los títulos, ¿no está pequeño?»): es el cierre de la página, va un escalón por encima de los h2 */
+.mq-cta__btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#5E17EB;border-radius:999px;text-decoration:none;
+  padding:16px 28px;font-family:Poppins,sans-serif;font-weight:700;font-size:1.05rem;
+  box-shadow:0 10px 30px -8px rgba(94,23,235,.8);transition:transform .25s ease,box-shadow .25s ease}
+.mq-cta__btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(139,92,246,.9)}
+.mq-cta__btn:focus-visible{outline:3px solid #b197fc;outline-offset:4px}
+.mq-cta__fl{display:inline-block;transition:transform .25s ease}
+.mq-cta__btn:hover .mq-cta__fl{transform:translateX(5px)}
+@media(max-width:520px){.mq-cta__btn{width:100%;justify-content:center;padding:17px 18px}}
+/* 30-nov (Macuto): CTA de Instagram en píldora — icono | «Síguenos» + @usuario | flecha. Menos texto, más zona de clic */
+.mq-ig{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 8px;border-radius:999px;background:#5E17EB;color:#fff;
+  text-decoration:none;box-shadow:0 14px 34px -10px rgba(94,23,235,.7),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .25s;-webkit-tap-highlight-color:transparent}
+.mq-ig__ico{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.16)}
+/* 30-nov (Macuto): el logo de Instagram en BLANCO, sin el degradado de colores; en la píldora blanca va sobre círculo morado */
+.mq-ig--claro .mq-ig__ico{background:#5E17EB}
+.mq-ig__ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2}
+.mq-ig__ico svg .p{fill:#fff;stroke:none}
+.mq-ig__txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.1;padding-right:4px}
+.mq-ig__txt b{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.01em}
+.mq-ig__txt small{font-size:.8rem;opacity:.75;margin-top:4px}
+.mq-ig__fl{flex:none;width:42px;height:42px;margin-left:6px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.mq-ig__fl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mq-ig:hover{background:#4c0fd0;transform:translateY(-2px);box-shadow:0 20px 44px -10px rgba(94,23,235,.85),inset 0 1px 0 rgba(255,255,255,.22)}
+.mq-ig:hover .mq-ig__fl{background:#fff;color:#5E17EB;transform:translateX(3px)}
+.mq-ig:active{transform:scale(.98)}
+.mq-ig:focus-visible{outline:3px solid #b197fc;outline-offset:4px}
+.mq-ig--claro{background:#fff;color:#1b1430;box-shadow:0 14px 34px -10px rgba(139,92,246,.75)}
+.mq-ig--claro .mq-ig__txt small{color:#5E17EB;opacity:.9}
+.mq-ig--claro .mq-ig__fl{background:rgba(94,23,235,.1);color:#5E17EB}
+.mq-ig--claro:hover{background:#fff;box-shadow:0 20px 44px -10px rgba(139,92,246,.95)}
+.mq-ig--claro:hover .mq-ig__fl{background:#5E17EB;color:#fff}
+@media(max-width:520px){.mq-ig{display:flex;width:100%}.mq-ig__txt{flex:1}}
+@media(prefers-reduced-motion:reduce){.mq-ig,.mq-ig__fl{transition:none}}
+/* Eventos: 4 tarjetas que se abren (29-nov) */
+.mq-evs__pista{margin:8px 0 0;opacity:.7}
+.mq-evs{display:grid;gap:12px;grid-template-columns:1fr}
+.mq-evt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;
+  border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.04);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.mq-evt:hover{border-color:#5E17EB}
+.mq-evt:focus-visible{outline:3px solid #5E17EB;outline-offset:2px}
+.mq-evt[aria-expanded=true]{border-color:#5E17EB;box-shadow:0 0 0 2px #5E17EB inset}
+.mq-evt img{width:84px;height:84px;flex:none;border-radius:12px;object-fit:cover}
+.mq-evt__txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mq-evt__txt small{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E17EB}
+.mq-evt__txt b{color:var(--ink);font-family:Poppins,sans-serif;font-size:1.02rem;line-height:1.25}
+.mq-evt__mas{font-size:.88rem;font-weight:600;opacity:.8}
+.mq-evt__mas i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:4px;border-radius:50%;
+  background:#5E17EB;color:#fff;font-style:normal;font-size:.9rem;line-height:1;transition:transform .25s ease}
+.mq-evt[aria-expanded=true] .mq-evt__mas i{transform:rotate(45deg)}
+.mq-evp{border-radius:18px;border:1px solid rgba(94,23,235,.35);background:linear-gradient(180deg,rgba(94,23,235,.07),rgba(94,23,235,.02));
+  padding:20px 18px;display:grid;gap:18px;animation:mqAbre .3s ease}
+.mq-evp[hidden]{display:none}
+@keyframes mqAbre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mq-evp__txt h3{margin:0 0 6px;font-family:Poppins,sans-serif;color:var(--ink);font-size:1.2rem}
+.mq-evp__txt p{margin:0 0 10px;opacity:.85}
+.mq-evp__txt ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mq-evp__txt li{position:relative;padding-left:26px;line-height:1.45}
+.mq-evp__txt li::before{content:"✓";position:absolute;left:0;top:0;color:#5E17EB;font-weight:800}
+.mq-evp__ir{display:inline-block;margin-top:16px;color:#5E17EB;font-weight:700;text-decoration:none}
+.mq-evp__ir:hover{text-decoration:underline}
+.mq-evp__fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mq-evp__fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:699px){.mq-evp__fotos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:700px){
+  .mq-evs{grid-template-columns:repeat(4,1fr);gap:16px}
+  .mq-evt{order:1;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;position:relative}
+  .mq-evt:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(94,23,235,.55)}
+  .mq-evt img{width:100%;height:auto;aspect-ratio:3/4;border-radius:0}
+  .mq-evt__txt{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82))}
+  .mq-evt__txt small{color:#C4B5FD}
+  .mq-evt__txt b{color:#fff;font-size:1.08rem}
+  .mq-evt__mas{color:#fff;opacity:.95;margin-top:4px}
+  .mq-evp{order:2;grid-column:1/-1;grid-template-columns:1fr 1.25fr;align-items:start;padding:26px}
+}
+.mq-mas{padding:8px 0 40px}
+.mq-mas__det>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:26px 16px;text-align:center;-webkit-tap-highlight-color:transparent}
+.mq-mas__det>summary::-webkit-details-marker{display:none}
+.mq-mas__bur{position:relative;display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:999px;
+  background:#5E17EB;color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:.01em;
+  box-shadow:0 12px 30px -8px rgba(94,23,235,.65),inset 0 1px 0 rgba(255,255,255,.25);
+  animation:mq-halo 3.2s ease-in-out infinite;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s}
+/* 30-nov (Macuto): la flecha es la de «Escríbenos» (misma flecha y mismo círculo macizo) y apunta abajo; «VER MÁS» en mayúsculas;
+   además del destello, late como un corazón: doble golpe sutil (escala 1,03 y 1,02) y dos ondas que salen del borde en cada golpe. */
+.mq-mas__bur{animation:mq-latido 2.4s ease-in-out infinite;gap:14px;padding:12px 12px 12px 34px}
+.mq-mas__txt{font-weight:500}
+.mq-mas__txt b{font-weight:800;letter-spacing:.04em}
+.mq-mas__bur::before,.mq-mas__bur::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:mq-ola 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.mq-mas__bur::after{animation-delay:.5s}
+.mq-mas__bur i{font-style:normal;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:#5E17EB;
+  overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.mq-mas__bur i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:mq-empuje 2.4s ease-in-out infinite}
+.mq-mas__onda{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.mq-mas__onda::before{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.26) 50%,transparent);transform:skewX(-20deg);animation:mq-brillo 5s cubic-bezier(.45,0,.2,1) infinite}
+.mq-mas__det>summary:hover .mq-mas__bur{background:#4c0fd0;transform:translateY(-2px)}
+.mq-mas__det>summary:hover .mq-mas__bur i{transform:translateY(2px)}
+.mq-mas__det>summary:focus-visible{outline:none}
+.mq-mas__det>summary:focus-visible .mq-mas__bur{outline:3px solid #b197fc;outline-offset:4px}
+.mq-mas__det>summary small{opacity:.65}
+.mq-mas__det[open]>summary .mq-mas__bur{animation:none}
+.mq-mas__det[open]>summary .mq-mas__bur i{transform:rotate(180deg)}
+.mq-mas__det[open]>summary .mq-mas__bur i svg{animation:none}
+.mq-mas__det[open]>summary .mq-mas__onda{display:none}
+.mq-mas__det[open]>summary .mq-mas__bur::before,.mq-mas__det[open]>summary .mq-mas__bur::after{animation:none}
+.mq-mas__bur{white-space:nowrap}
+@media(max-width:420px){.mq-mas__bur{font-size:1rem;padding:10px 10px 10px 24px}.mq-mas__bur i{width:38px;height:38px}}
+@keyframes mq-halo{0%,100%{box-shadow:0 12px 30px -10px rgba(94,23,235,.55),0 0 0 0 rgba(94,23,235,0),inset 0 1px 0 rgba(255,255,255,.25)}
+  50%{box-shadow:0 18px 42px -10px rgba(94,23,235,.8),0 0 0 7px rgba(94,23,235,.09),inset 0 1px 0 rgba(255,255,255,.25)}}
+@keyframes mq-latido{0%,32%,100%{scale:1}7%{scale:1.03}14%{scale:1}21%{scale:1.02}}
+@keyframes mq-empuje{0%,32%,100%{transform:none}7%{transform:translateY(3px)}21%{transform:translateY(2px)}}
+@keyframes mq-ola{0%{box-shadow:0 0 0 0 rgba(94,23,235,.4)}45%,100%{box-shadow:0 0 0 20px rgba(94,23,235,0)}}
+@keyframes mq-brillo{0%,58%{left:-45%}88%,100%{left:125%}}
+@keyframes mq-cae{0%{transform:translateY(-150%);opacity:0}28%,62%{transform:none;opacity:1}90%,100%{transform:translateY(150%);opacity:0}}
+.mq-mas__det>.sec{margin-left:calc(-1*var(--gutter,20px));margin-right:calc(-1*var(--gutter,20px))}
+.mq-barra{display:none}
+@media(max-width:760px){
+  .mq-barra{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;
+    align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;
+    background:#111;color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.28);
+    transform:translateY(140%);transition:transform .3s ease}
+  .mq-barra.on{transform:none}
+  .mq-barra span{font-size:.92rem}
+  .mq-barra b{background:#5E17EB;border-radius:999px;padding:10px 18px;font-size:.9rem;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.mq-mas__bur::before,.mq-mas__bur::after,.mq-mas__bur,.mq-mas__bur i svg,.mq-mas__onda::before{animation:none}.mq-barra,.mq-evt,.mq-cta__btn,.mq-cta__fl,.mq-evt__mas i{transition:none}.mq-evp{animation:none}}
+.mq-serv-mas{display:none}
+@media(max-width:760px){
+  .mq-serv-plegado .bento>.cell:nth-of-type(n+7){display:none}
+  .mq-serv-mas{display:flex;justify-content:center;margin-top:22px}
+}
+/* Capa «Ver datos» (29-nov): oculta salvo html.mq-datos (botón o ?datos=1) */
+.mq-dato{display:none}
+.mq-datos .mq-dato{display:block;padding:18px 20px;background:#f4effe;border-top:2px solid #5E17EB;border-bottom:1px solid rgba(94,23,235,.18)}
+.mq-dato__in{max-width:1100px;margin:0 auto;font-family:Inter,sans-serif;color:var(--text,#4e4868);font-size:.92rem;line-height:1.5}
+.mq-dato__in p{margin:8px 0 0}
+.mq-dato__in b{color:var(--ink,#17102e)}
+.mq-dato__cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.mq-dato__cab>b{font-family:Poppins,sans-serif;font-size:1.02rem}
+.mq-dato__n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#5E17EB;color:#fff;font-weight:700;font-size:.8rem}
+.mq-dato__orden{font-size:.8rem;opacity:.75}
+.mq-chip{font-size:.75rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid}
+.mq-chip--queda{color:#4e4868;border-color:#bdb6d3;background:#fff}
+.mq-chip--sube{color:#fff;border-color:#5E17EB;background:#5E17EB}
+.mq-chip--baja{color:#8a4b00;border-color:#e7b56f;background:#fff4e3}
+.mq-chip--plega{color:#4e4868;border-color:#bdb6d3;border-style:dashed;background:transparent}
+.mq-chip--nueva{color:#0b6b3a;border-color:#86cfa6;background:#e8f7ee}
+.mq-chip--quita{color:#a1192d;border-color:#eba3ad;background:#fdecee}
+.mq-dato__barra{position:relative;margin-top:10px;height:26px;border-radius:8px;background:#fff;border:1px solid rgba(94,23,235,.22);overflow:hidden}
+.mq-dato__barra i{position:absolute;inset:0 auto 0 0;background:rgba(94,23,235,.28)}
+.mq-dato__barra span{position:relative;display:block;padding:0 10px;line-height:24px;font-weight:600;color:var(--ink,#17102e);font-size:.85rem}
+.mq-dato__barra--nada{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#efeaf9 6px,#efeaf9 12px)}
+.mq-dato__orde{display:block;margin-top:4px;font-size:.78rem;opacity:.75}
+.mq-dato--panel{background:#fff;border-top-width:4px}
+.mq-dato__tit{font-family:Poppins,sans-serif;font-weight:700;color:var(--ink,#17102e);font-size:1.1rem;margin:0!important}
+.mq-dato__tit--peq{font-size:.92rem;margin-top:14px!important}
+.mq-embudo{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mq-embudo li{display:grid;grid-template-columns:9.5em 1fr 3em;align-items:center;gap:8px;font-size:.82rem}
+.mq-embudo i{display:block;height:12px;border-radius:6px;background:#5E17EB;opacity:.8}
+.mq-embudo b{text-align:right}
+.mq-ver{position:fixed;left:12px;bottom:16px;z-index:95;font:600 .85rem Inter,sans-serif;padding:9px 14px;border-radius:999px;
+  border:1px solid #5E17EB;background:#fff;color:#5E17EB;box-shadow:0 6px 18px rgba(0,0,0,.12);cursor:pointer}
+.mq-datos .mq-ver{background:#5E17EB;color:#fff}
+@media (max-width:760px){.mq-ver{bottom:calc(80px + env(safe-area-inset-bottom));font-size:.78rem;padding:7px 12px}}
+
+/* Pie · 30-nov (Macuto: «hay que maquetarlo para que esté visualmente armónico»). Antes todo iba centrado y apilado
+   (firma, enlaces, botón, frase, legales) con anchos distintos y sin eje. Ahora, sin tocar el HTML (orden por grid):
+   arriba dos columnas alineadas al mismo borde (quiénes somos a la izquierda, enlaces + «Volver arriba» a la derecha),
+   la firma «Macuto Music» a toda anchura como remate y la línea legal debajo de un filete. */
+footer.site.pie .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);
+  grid-template-areas:"quien fila" "firma firma" "legal legal";align-items:start}
+footer.site .pie__quien{grid-area:quien;margin:0!important;max-width:34ch!important;opacity:1!important;text-align:left;
+  font:400 clamp(1.15rem,1.9vw,1.45rem)/1.45 'Poppins','Poppins Reserva',sans-serif!important;color:#fff;letter-spacing:-.01em}
+footer.site .pie__quien span{color:inherit}
+footer.site .pie__fila{grid-area:fila;align-items:flex-start;gap:26px;padding-bottom:0}
+footer.site .pie__nav ul{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 48px;justify-content:start}
+footer.site .pie__nav li:last-child{grid-column:1 / -1}
+footer.site .pie__nav a{min-height:40px;font-size:1rem}
+footer.site .pie__firma{grid-area:firma;margin:clamp(56px,8vw,104px) auto clamp(28px,3.5vw,44px)}
+footer.site .foot-legal{grid-area:legal}
+@media(max-width:760px){
+  footer.site.pie .wrap{grid-template-columns:1fr;grid-template-areas:"quien" "fila" "firma" "legal";row-gap:34px}
+  footer.site .pie__quien{max-width:none!important;font-size:1.1rem!important}
+  footer.site .pie__nav ul{gap:0 32px}
+  footer.site .pie__firma{margin:22px auto 26px}
+  footer.site.pie .foot-legal{align-items:flex-start;text-align:left}
+  footer.site.pie .foot-legal > span:last-child{align-items:flex-start}
+}
