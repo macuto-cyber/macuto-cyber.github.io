@@ -6,8 +6,10 @@
 .vision{background:#000}
 footer.site{--pie-tinta:#000}
 /* Marca de fondo de TODA la página (30-nov, Macuto): el «mm» macizo, muy tenue y a la deriva lenta, como capa que
-   nunca impide leer (opacidad ≤ 6 %, sin clics). Va por encima de los fondos de sección para verse también en lo negro. */
-.mq-marca{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+   nunca impide leer (opacidad ≤ 6 %, sin clics). Va DETRÁS del contenido (z-index:-1, 30-nov): solo asoma en el
+   fondo blanco; nunca tiñe móviles, fotos, tarjetas ni secciones con fondo propio. Y solo en la PRIMERA pantalla
+   (absolute, 100vh): el resto de la web vuelve al blanco limpio, que se leía mejor (Macuto, 30-nov). */
+.mq-marca{position:absolute;top:0;left:0;right:0;height:100vh;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .mq-marca svg{width:min(1500px,135vw);height:auto;fill:none;opacity:.055;
   animation:mq-deriva 46s ease-in-out infinite alternate;will-change:transform}
 .mq-marca path{stroke:#7c4dff;stroke-width:60;stroke-linecap:round;stroke-linejoin:round}
