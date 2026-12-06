@@ -32,6 +32,12 @@
 .ev-ok.on{display:block}
 .ev-hero{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;align-items:center;box-sizing:border-box;padding-top:48px;padding-bottom:64px}
 .ev-hero>.wrap{width:100%}
+.ev-pwrd{display:flex;align-items:baseline;justify-content:center;gap:.28em;margin:44px 0 0;font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:clamp(3rem,6.4vw,5.6rem);line-height:1;letter-spacing:.04em;user-select:none}
+.ev-pwrd__a,.ev-pwrd__b{color:transparent;-webkit-text-stroke:1.6px var(--purple);text-stroke:1.6px var(--purple)}
+.ev-pwrd__b{color:var(--purple);-webkit-text-stroke:0}
+.ev-pwrd__by{font-weight:500;font-size:.26em;letter-spacing:.06em;color:var(--muted);text-transform:lowercase;transform:translateY(-.2em)}
+@media (max-width:860px){.ev-pwrd{margin-top:28px;font-size:clamp(2.4rem,14vw,4rem)}}
+
 </style>
 </head>
 <body>
@@ -69,6 +75,7 @@
         <p class="ev-hint">Duración aproximada: 50-60 minutos. Puedes guardar y seguir más tarde desde el mismo dispositivo.</p>
       </form>
       <p class="ev-hint">¿Problemas para entrar? Escribe a <a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a>.</p>
+      <p class="ev-pwrd" aria-label="Powered by DAP"><span class="ev-pwrd__a">PWRD</span><span class="ev-pwrd__by">by</span><span class="ev-pwrd__b">DAP</span></p>
     </div>
     <div class="pag-pasos-wrap">
       <p class="pag-pasos-t">Qué encontrarás dentro</p>
