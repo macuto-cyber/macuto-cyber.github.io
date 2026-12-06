@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación — Macuto Music</title>
+<meta name="description" content="Acceso privado a la evaluación de candidatos de Macuto Music.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5E17EB">
+<link rel="icon" href="/favicon.ico?v=20261120" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
+<link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/paginas.css?v=dfc5ccf3">
+<link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
+<script defer src="/movimiento.js?v=cde189d0"></script>
+<script>document.documentElement.classList.add('js')</script>
+<!-- Sin analítica a propósito: en esta página se escribe un código personal. -->
+<style>
+.ev-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:26px;box-shadow:var(--shadow-md);margin:18px 0}
+.ev-card label{display:block;font-weight:600;color:var(--ink);margin:0 0 8px}
+.ev-card input{width:100%;box-sizing:border-box;font:600 1.25rem/1.3 inherit;padding:15px 16px;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.ev-card input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(94,23,235,.15)}
+.ev-card .btn{width:100%;margin-top:16px;border:0;cursor:pointer;font-weight:600;font-size:1.05rem;line-height:1.2;padding:16px 18px;border-radius:var(--r-sm)}
+.ev-card .btn[disabled]{opacity:.6;cursor:default}
+.ev-hint{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+.ev-err{display:none;background:#fdecea;color:#7a1d16;border:1px solid #f3b9b3;border-radius:var(--r-sm);padding:10px 12px;margin:12px 0 0;font-size:.95rem}
+.ev-err.on{display:block}
+.ev-ok{display:none;color:var(--purple);font-weight:600;margin:12px 0 0}
+.ev-ok.on{display:block}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav class="site" aria-label="Principal"><div class="wrap nav-in">
+  <a class="logo" href="/"><img class="mm" src="/assets/logo-dibujandose.svg?v=20261119" width="38" height="38" alt="Logo de Macuto Music"> <span class="logo-txt">Macuto&nbsp;Music</span></a>
+  <div class="nav-links">
+    <a href="/#nosotros">Nosotros</a>
+    <a href="/#servicios">Qué hacemos</a>
+    <a href="/#como">Cómo trabajamos</a>
+    <a href="/#artistas">Artistas</a>
+    <a href="/#faq">Dudas</a>
+    <a href="/radar/" class="btn btn-ghost">RADAR</a>
+    <a href="/listas/" class="btn btn-ghost">LISTAS</a>
+    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
+    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+  </div>
+</div></nav>
+<main id="main">
+<section class="hero pag-hero"><div class="wrap">
+  <div class="pag-grid">
+    <div class="pag-txt">
+      <span class="eyebrow">Solo candidatos invitados</span>
+      <h1>Evaluación <span class="hl">Macuto Music</span></h1>
+      <p class="lead">Has recibido una invitación personal para la siguiente fase del proceso. Entra con el <b>código de acceso</b> que te hemos enviado por email.</p>
+    </div>
+    <div class="pag-accion">
+      <form class="ev-card form-card" id="form-codigo" novalidate>
+        <p class="form-card__t">Entra en tu evaluación</p>
+        <label for="codigo">Código de acceso</label>
+        <input id="codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" required placeholder="MM-XXXX-XXXX">
+        <button class="btn btn-purple" id="btn-entrar" type="submit">Comenzar la evaluación</button>
+        <p class="ev-err" id="err" role="alert"></p>
+        <p class="ev-ok" id="ok" role="status">Código correcto. Abriendo tu evaluación…</p>
+        <p class="ev-hint">Duración aproximada: 50-60 minutos. Puedes guardar y seguir más tarde desde el mismo dispositivo.</p>
+      </form>
+      <p class="ev-hint">¿Problemas para entrar? Escribe a <a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a>.</p>
+    </div>
+    <div class="pag-pasos-wrap">
+      <p class="pag-pasos-t">Qué encontrarás dentro</p>
+      <ul class="pag-portal-lista">
+        <li><span><b>Unas preguntas sobre tu mentalidad</b>, para empezar con energía.</span></li>
+        <li><span><b>Conocimientos y casos reales</b> de nuestro programa de artistas.</span></li>
+        <li><span><b>Incidencias técnicas y criterio</b>: cómo resolverías situaciones del día a día.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site pie"><div class="wrap">
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
+  <div class="pie__fila">
+    <nav class="pie__nav" aria-label="Pie de página"><ul>
+      <li><a href="/#servicios">Qué hacemos</a></li>
+      <li><a href="/#artistas">Artistas</a></li>
+      <li><a href="/radar/">RADAR</a></li>
+      <li><a href="/listas/">LISTAS</a></li>
+      <li><a href="/portal/">Portal DAP</a></li>
+      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
+    </ul></nav>
+    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
+  </div>
+</div></footer>
+<script>
+(function () {
+  'use strict';
+  var FORM = 'https://tally.so/r/2jeEaD';
+  var SAL = 'macuto-evaluacion-2026';
+  // Huellas SHA-256 de los códigos válidos: aquí no hay nombres, emails ni los códigos en claro.
+  var H = ["0cf398c08ff615cdc4c5f7e2ae2f24151aadb32ef93742b25d4e2cb509560401", "0df177606771fde7d639faaf75fc1685a9cd9787ce008d8fcc807b663dc93e63", "0e0d7e40178cfcfa56254cfacda5036e5a48ef748e97767e5ff2b57c52168050", "13ecf70461fa929f71f8c63dadb2d236dee486b4a93368295e14d4cccb1655a2", "17cb2b40e9d15b1ec96ebbe8c0bfbbfbba1202370d28e0561d2a7a21f6ea64e5", "1ad202dd04e204c8fc88cbe4c4ad73a2e7f52bd7d2b85697dbf82c7d50e65e9c", "1b323bcdcd90b7d9883768d98bad891b457f2394e55fe7c0f773de94397d3944", "1cccbf0e02f93cd405d4dc87f633b2ba8e8779ae93211a000d127b9e417bbd84", "1d78f84b8c23c2b1c5a079af2ea84391030cd0f3e16d452b42c851bc8040f52d", "1e3890f19b69494109963981530b9b318af11a3e69c0cfee0298ed99c48f677f", "225c87f3861cfdd3a0ad4dd4ca0e3016394bfce65fd9ba15232e19e7ffe0c8ad", "250f115ced5f390f0250167a4864692ebae2bd70b248befdd4ed01216c905b4d", "25f3434b927cb851ae76947060010795879136315191da47abe1ad0a2f3d32ab", "26ae0fa2129e9ee81b15f8550f3356e11f506ecb174d7f7253a5912f9c352c02", "28e9f825984bd72baae8e84e41df50e6fdaecc30c43a8c0399edca17937f4e51", "2f3c3b1d0c9477c264b30c7417c9db75007d6bc8bdd12c891fd085ff8435b3aa", "2ff3d1b5f249c724af54d32755ef520654c808cf7db9c6bef00c1962c52b6a02", "3004033c7951bc6e0209413f053c7148dc233b214a515daaa7e5eb9b1161b66a", "341e4cbbd382906005de0fb0dbaa3443ceb7606cf85a04b58691dea8bb5642cb", "35ae3029a8824e5c88b84423668a7612f6f75723393ab87d1e14fc969d7a14eb", "362c39d38b48c669c66c92e0df083a067ee87423b2d8e7a658c6a90dda6eecdf", "37a4a21dbad5fe6cf90996e578cb85173498df7ec6157f2ce0ff6487ba419823", "3c604093890d0814f726bde113b86977854feec8e8615fa85a7972d464fe10f4", "4161b89183307e5518d8c9d075892ca093241e0494e7d8fc776ce125ec949666", "46588f55bff2e15117831506b454dea801f7cbeaeb888ec24b3150f9c60f1f8f", "46705a89b40d237cccbbd58a5ded7d112bdd6c79abcea0613106b7f828a337cd", "4a0afbbc4c03ac5d2e660dd6a22c894bd3a33d919f2f9f3ac9c12fa9f8514cb0", "4a383b323b1e617d5ec860d9f9b541d56e5df377e049a0dfa825fc7592c1b5ea", "4afe66cb1502e19f20813849f826118a11727e42f08fa596f68678cdaf4762f0", "50e818f7a45b4e9c5b30b1cd723a6cf9de5cbafd1bfffdc7567abaa4d8f3e3fa", "5168de3b0aa79fc6d6ee91b58976d7f72057a60eb20bfe4095fa7b0d14543e1c", "56e1de968052b72cd112fc78989ccc85fc14dcd2f1daed3284e7bf61b2366df4", "581e3ceed8f7fba0d0dfe50551fef06d956b3eb6ffd4d022abd582a21071628f", "5a6e43cce762e9c76ea313fc3c9e38c1cd8a10f732052ff1a2e67ae472461f68", "5f4fb95b1b25595b6b4756a070b754deb2b210fb0e895a123c5a0b9687d16ff5", "60c4d05270aaff0f2b56f55b74e9c66f0b7381a10a4f97444beed9bb3166b07a", "66c6683990dab4f70b2da47ef714802721a811db3c24aaa5d10e374a26c68846", "68ef0e58982cf74a1c4281bde2931de23623d353428a8a00ac65019afe44a188", "69ef252de54b68184a9916e88b17baf6c46dd62af5a6f8ef7422ff6cc3e58529", "6a857155da9ac1f9962aec53117e0669f23206b90a004666149c47de29977b6a", "6a892c3db5164503550820b3b42569b02ba673b8b93248e46234644758072ee8", "6c011aae816feb448992b5b56481cf0845a657c517a4a410453f6a07d6bc7157", "6d2466cc13acb1ed512153aabce7c6d822e30c4e02cce7cea89ebd357e70d7c1", "6eee591db68b5f63d111f03f7197d17827cbce827fafc8ed91af19b2cb460144", "7228a59afe99cbba548699d47ea4804ca9c635f797dda30b53221b46113fe733", "7492fe200b8d198c262e968b32446bc29aa451d07cef50f4edd16519735dd819", "7665bb93571f5fbbbce0f53df8d8420b5347f9d70260e56debbb9dffffa29204", "770c69640a92feebf3be72ecf6f8c6aa4ffbdd9ca4968eddc91c476f49ed1cc0", "79b26fd08435d6911d4566cbff245e5f7fef41c8a0631ee08bc52602fbd315ee", "79f81d64028de92a594f93ed64316d6fa7250db36fd7bc8d9b1c7731f9bab583", "7dcabe60782c8e2ffac0cd7f6cae1d497dbcba5fd1bd1e7b01caac2c19336691", "7fe384ae89fb38ea6cb632c4ba9b5cad125e286b2d3fc4fb8d3333a5185afeed", "7fee30147ac319a6e303379b48334e28c3dec5811a486145528d30b94c733ecf", "8803badc59e82f5c86640ff58920fe1ef77b2bf1854f0dc4d9696cd96734d405", "892c1f4573b641136149f3d3d625bdefc02675039fbd9346114e66795b468e94", "89bc3a2504ae3afa308ddeda302d5a32e1c81065434b6f037c065a11c26f0a42", "8b0b818ec7d840800ad2bffe1a9d1524815b09a81937320d6b68bb8a85d20151", "8ba695dd25fb1e8b334c6e5810cb72f2b3deb1a6e67b535a694c28554c6df93c", "8bf7d162282ab22030031756aefb3cf3a36347de049418a02454f60e8b992e58", "8cd029ebeb2faa5a941da868e9bf077a6e9625cbba29c7ccebfaa61f21936d77", "9021a7a6572043b89907f943c29974b9033db085697c5afbc4f3f24dc204240b", "9351c6301910730f40730e49d27f402510a565ced9adbc0e122470aa61e8195b", "985e04dd6da63b63ec3cc427c3ec2776bcc6ef6506f93c321b15e2bdbfc0814a", "9896ab89799aa52823995f0e17bcfd0846a2d97e4eb1be7b17b81483f23e401e", "9b73adf016cba9dc2bca5fda9335ae46e8fc61b46ac5c9df946b70429266f507", "9b760ae9dcdaae30b36f331171ec610609b1589d2553ccc1739b1e834833dbfa", "9bae683aa6752223dca9cd277db4a147ffd16e362855e34ea5b3f1ca0b0a4fbf", "9f5727a30f6e448f5104d5f6d7dbb658c22c774120c4c12b033080792992ec41", "a21acda7c0be032c9a702bcd9bea76d29cd80ef017ff79590daef8a6ac693a15", "a3eb31b860b5a9bde57f144ecbf09a7e77d04d67d03f5552eeb81bb9ef67be2a", "a5db8bad597f98abcbc86dce5bb67206973021688f16c44d07f12fe4a1255cb4", "a7a14b5315799fb08916b6e11ac61e7c18a75f48d007d765d4f275c6290af389", "aa82e9786e2f491b3fce5da3047809c4ce3173697d8cc437b57a566c307369cf", "acb6442aa7a3d41fafda0f3b3fdf206fabfe4a2fb0f4b7d43f018f681cd45ecf", "b17278e0e79729d08f129a5b49775fa8b0fefb831d79f450e51f5e2271b4f21a", "b2bdce042c41d95a097c882e41c2d81a1a8ddf4a5de9efb854a92dea20741be5", "b7a25abf76d77dea95580b21a6255ce54346464fe212fb7b11948d8ea7ed206e", "baeea396168fb240a0137a874cc29dd11ecd566837661c0b9c114f277fa59b77", "bb5a16cd77fb357a374063ae001fad6a1c393e71478254357bf645f756bb5afe", "bdebb28706a4cd86a53d9519377c6b0b75016adc34cc28d507e2d1d184d288b5", "c04a144b558b2401af5a4b968ff5ec659e4e427171c46f026d454fad0a8fcdbf", "c30436a4f8155d740295011f9bbc70b21e8c61a19ecf5a3e4e1ef7be3bc4b5b2", "c669dd8434f26dc3eaddbde9bb96091cec23e6d49c79216d0e5b8038a0a74a08", "c73ab2a6f1fbfc97024f0060e8888ba2c89c176659c55a719da261e84e3acc94", "c7afef11abf0fcc322b1874a13aed3aa72f29b12b469f284907702762a2759cb", "c9b22a816755b9a83ee64844b69c9608d58fed2b83a24ae92be50e4a53dff34e", "ca71960295f030ff06a7c139ae7e4b1cc09b4b3f1d235a4019bd432196491ea9", "cdb9a0fa4c5701a6c0bcc846015b4639df7e35afa74da86c4d589b72d3863b87", "cf18619d3756f7ecdf86ff57efc3aee7a6573789095436cc1f4820b857974c87", "d2777c2e86b7e11f4980aedf2e80a4723ae88a3fc87e9ee1418793c7ba5e49fc", "d29c50cecdd576ee7f2c02729f65e992062198143015eccce41e569bf773c3cb", "d468bbdb0762d9e55b01228db9e17e11f6fdc5f8239e90f984581dd85f6a8405", "d53d7bcdfac3b843b309e673ea8081ffbe03061101e0db93649c36da27021d2d", "d5c92f1455dc545a61cedef595fdbf0290fe323d8ac40cf967b19dd11fa95427", "d79c35ec3de34df67bac16b601904e9f9255cd976e4b4e760bc2a4ee32134ea1", "e0664faf9ad2b05ec2d8b4a97692f351bdbb840908eb4c8f0ac87c92f7d23f84", "e50f2940179d0c0a15c5b936185353ae4bec36c9ab672407f15e5942fb7d17dc", "e654ee160e4d3b7ee5038c5a4035250cdd8785198cb49243b6a0fae58661ce9c", "e9091db967ae01d36c14a830773e9d6eb1b253059b95d0ce5d8b89695f6f7975", "edb4aafc589b1f8d4c555f0fdb1ca5c490d3348b2d425395998bacd9c9a73e18", "ef32bd638d3a234a68743924952003e415636c2bda862999d5eddce77d48289a", "eff637064f39b4c6d7b0b82edda371ab8c7566ad67a3e16144ad23918dc6af19", "f348f9f69a20c245578c2f655b0fffe59d9b9fc8015ef9f44c64d209c53880b6", "f352a3e05d363aeb9e850a9925432c3a86c57f4a35521a50106e8c5d728edca9", "f9fad00e58e1edeac82dacbffcb33ddc0d9105ab4b1c9ee239ab4d10772f48c0", "fb5eb0edf3d3c2e60033899a5e71011f19ed75f698052c8576a4efce866cee81", "fee1184cd155ff6817241a1fc402fe02c45b5354b630aee86dc44e052c082002", "ffa55fc4a2107f43e8c710a088311374356fdcfc1d4f22cbe303e10696a71113"];
+  var $ = function (s) { return document.querySelector(s); };
+  var inp = $('#codigo');
+  function norm(v) {
+    v = (v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (v.indexOf('MM') === 0) v = v.slice(2);
+    v = v.slice(0, 8);
+    return v.length ? 'MM-' + v.slice(0, 4) + (v.length > 4 ? '-' + v.slice(4) : '') : '';
+  }
+  function err(t) { var e = $('#err'); e.textContent = t || ''; e.classList.toggle('on', !!t); }
+  function sha(t) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get('c')) { inp.value = norm(q.get('c')); history.replaceState(null, '', location.pathname); }
+  inp.addEventListener('input', function () { var p = inp.selectionStart === inp.value.length; inp.value = norm(inp.value); if (p) inp.selectionStart = inp.selectionEnd = inp.value.length; err(''); });
+  $('#form-codigo').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var c = norm(inp.value);
+    if (c.length !== 12) { err('Escribe el código completo, con el formato MM-XXXX-XXXX.'); return; }
+    var b = $('#btn-entrar'); b.disabled = true;
+    sha(SAL + c).then(function (h) {
+      if (H.indexOf(h) < 0) { err('Ese código no es válido. Revisa el email que te enviamos o escríbenos.'); b.disabled = false; return; }
+      $('#ok').classList.add('on');
+      setTimeout(function () { location.href = FORM + '?codigo=' + encodeURIComponent(c); }, 450);
+    }).catch(function () { err('Tu navegador no ha podido comprobar el código. Prueba con otro navegador.'); b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
