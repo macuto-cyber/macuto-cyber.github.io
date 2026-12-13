@@ -10,3 +10,35 @@ footer.site .pie__nav a{font-size:1rem}
 @media(max-width:760px){
   footer.site .pie__quien{font-size:1rem!important}
 }
+
+/* Pie en tres columnas (13-dic-2026, Macuto eligió la versión A de 4; comparativa en ~/web/_comparativas_home/pie_2026-12-13/).
+   Quiénes somos · Explora · Escríbenos con etiqueta pequeña, sobre la misma anchura que la firma (la 3.ª columna acaba donde acaba la «c»).
+   Anula la rejilla de dos columnas de portada.css (grid-areas) solo para footer.pie--tres. La firma no cambia (tamaño y efectos de arriba). */
+footer.site.pie--tres .wrap{display:block}
+footer.site.pie--tres .pie__quien,footer.site.pie--tres .pie__firma,footer.site.pie--tres .foot-legal{grid-area:auto}
+footer.site.pie--tres .pie__top{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(32px,5vw,72px);
+  padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid var(--pie-linea)}
+footer.site.pie--tres .pie__et{font:600 .72rem/1 'Inter','Inter Reserva',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pie-tenue);margin:0 0 18px;max-width:none}
+footer.site.pie--tres .pie__quien{margin:0!important;max-width:38ch!important;line-height:1.65!important}
+footer.site.pie--tres .pie__nav ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 32px;justify-content:start}
+footer.site.pie--tres .pie__nav li:last-child{grid-column:auto}
+footer.site.pie--tres .pie__nav a{min-height:42px}
+footer.site.pie--tres .pie__col--contacto{display:flex;flex-direction:column;align-items:flex-start;gap:28px;justify-self:end}
+footer.site.pie--tres .pie__mail{position:relative;display:inline-block;padding-bottom:4px;color:#fff;
+  font:600 clamp(1.05rem,1.5vw,1.25rem)/1.2 'Poppins','Poppins Reserva',sans-serif;letter-spacing:-.01em}
+footer.site.pie--tres .pie__mail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--pie-acento);
+  transform:scaleX(.18);transform-origin:0 50%;transition:transform .5s var(--ease)}
+footer.site.pie--tres .pie__mail:hover::after,footer.site.pie--tres .pie__mail:focus-visible::after{transform:scaleX(1)}
+footer.site.pie--tres .pie__firma{margin:clamp(48px,6vw,80px) auto clamp(28px,3.5vw,44px)}
+@media(max-width:900px){
+  footer.site.pie--tres .pie__top{grid-template-columns:1fr 1fr}
+  footer.site.pie--tres .pie__col:first-child{grid-column:1 / -1}
+  footer.site.pie--tres .pie__quien{max-width:52ch!important}
+  footer.site.pie--tres .pie__col--contacto{justify-self:start}
+}
+@media(max-width:600px){
+  footer.site.pie--tres .pie__top{grid-template-columns:1fr;gap:40px;padding-bottom:44px}
+  footer.site.pie--tres .pie__nav ul{gap:0 24px}
+  footer.site.pie--tres .pie__firma{margin:36px auto 26px}
+}

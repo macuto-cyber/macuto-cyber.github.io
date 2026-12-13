@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="portada.css?v=9cc6c69d">
 <link rel="stylesheet" href="cta-dm.css?v=20261213">
 <script defer src="cta-dm.js?v=20261213"></script>
-<link rel="stylesheet" href="pie-portada.css?v=1">
+<link rel="stylesheet" href="pie-portada.css?v=2">
 <!-- Movimiento (11-oct-2026): lo crítico del titular va aquí en línea; el resto (movimiento.css) se carga sin bloquear el pintado
      y movimiento.js con defer. La fuente de reserva está calibrada a Poppins 700 (detalle en movimiento.css §2). -->
 <style>
@@ -1214,21 +1214,32 @@
      El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
      llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
      (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
-  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="radar/">RADAR</a></li>
-      <li><a href="listas/">LISTAS</a></li>
-      <li><a href="portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+<!-- 13-dic-2026 (Macuto eligió la versión A de 4: «la parte final… está como mal proporcionada»): tres columnas con etiqueta
+     (Quiénes somos · Explora · Escríbenos) sobre la misma anchura que la firma, que no cambia. Estilos: pie-portada.css (solo la portada;
+     el RADAR sigue con su plantilla de radar_build.py). Comparativa: ~/web/_comparativas_home/pie_2026-12-13/ -->
+<footer class="site pie pie--tres"><div class="wrap">
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="radar/">RADAR</a></li>
+        <li><a href="listas/">LISTAS</a></li>
+        <li><a href="portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
-  <p class="pie__quien" style="margin:0 0 1rem;max-width:62ch;opacity:.8;font-size:.9em;line-height:1.5"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
     <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="aviso-legal.html">Aviso legal y condiciones</a> · <a href="privacidad.html">Privacidad y cookies</a></span>
