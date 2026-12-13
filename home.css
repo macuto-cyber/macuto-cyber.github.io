@@ -160,7 +160,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* ---------- 16 · En persona: Mastermind y Forbes (dentro de #novedades) ---------- */
 .evento{margin-top:64px}
-.evento__cab{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 32px;align-items:end;margin-bottom:22px}
+/* 13-dic-2026: título y texto arrancan en la misma línea (baseline). Con «end», si el texto ocupa 3-4 líneas (SEMYA) el título colgaba junto a la última. */
+.evento__cab{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 32px;align-items:baseline;margin-bottom:22px}
 .evento__cab h3{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:700}
 .evento__cab p{font-size:.97rem;color:var(--text);max-width:none}
 .evento__fotos{display:grid;gap:14px}
@@ -330,7 +331,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* §27 · Open Camp CDMX (20-nov-2026, Macuto: «que se vea más el video del campamento»): el resumen del camp en grande dentro de #mexico,
    con el componente .video-h de #creacion (movimiento.css §14, movimiento.js §10). Debajo, los cuatro clips del estudio (.evento__fotos--4). */
-.evento__estreno{margin:0 0 18px}
+/* 13-dic-2026: con dos clases. movimiento.css va DESPUÉS y su «.video-h{margin:0}» anulaba este margen: el pie del aftermovie
+   (SEMYA, Open Camp) quedaba pegado a la fila de fotos. */
+.evento .video-h.evento__estreno{margin:0 0 26px}
 .evento__estreno figcaption{padding:12px 2px 0}
 .evento__estreno .video-h__marco > video:not([controls]){background:transparent}
 
@@ -346,3 +349,14 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* 24-nov-2026 · «Lo que trabajamos contigo» con 14 tarjetas (4 anchas): en 2 columnas, dense rellena el hueco que dejaría una ancha tras una sola. */
 #servicios .bento{grid-auto-flow:row dense}
+
+/* §29 · Espaciado y proporción (13-dic-2026, Macuto: «que nada quede fuera de su lugar»).
+   VER MÁS: #novedades y #radar van dentro del .wrap de .mq-mas, así que su fondo «soft» se pintaba encajonado en el ancho del contenido
+   (en escritorio se veían los bordes del panel; en el móvil, una franja de 8 px a cada lado). Va a sangre como el resto de secciones:
+   border-image con outset lateral (no crea scroll horizontal). */
+.mq-mas__det>.sec.soft{border-image:linear-gradient(180deg,var(--surface),var(--bg)) fill 0//0 100vmax}
+
+/* §30 · Títulos de sección en móviles estrechos (13-dic-2026). «Lo que trabajamos&nbsp;contigo» (h2 de la portada, h1 de /servicios/) lleva &nbsp;
+   para no dejar «contigo» solo; a 32 px su línea larga mide 316 px y por debajo de ~372 px de pantalla se salía del margen (a 320 px se cortaba).
+   Bajo 380 px todos los títulos de sección escalan igual con el ancho. Dos clases: las páginas de sección redefinen .sec-head h1 en un <style> que va después. */
+@media(max-width:379px){.sec .sec-head h1,.sec .sec-head h2{font-size:min(2rem,calc(9.4vw - 4px))}}
