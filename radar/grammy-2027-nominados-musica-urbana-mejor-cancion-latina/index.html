@@ -18,11 +18,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
 <link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/portada.css?v=9cc6c69d">
+<link rel="stylesheet" href="/pie-portada.css?v=d4a72bf0">
 <link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/movimiento.css?v=b88bbf82"></noscript>
 <link rel="stylesheet" href="/respuestas.css?v=c69be2c3">
 <link rel="stylesheet" href="/radar/media.css?v=8bc0fdbf">
-<link rel="stylesheet" href="/radar/radar.css?v=064c357e">
+<link rel="stylesheet" href="/radar/radar.css?v=d893d2e9">
 <script defer src="/movimiento.js?v=cde189d0"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Grammy 2027: los nominados a Mejor Álbum de Música Urbana y la categoría nueva que premia a quien escribe", "description": "Los nominados latinos a los Grammy 2027: Música Urbana, Pop Latino y la nueva Mejor Canción Latina, las fechas de la votación y qué cambia para un compositor.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "inLanguage": "es", "articleSection": "Eventos", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://macutomusic.com/radar/grammy-2027-nominados-musica-urbana-mejor-cancion-latina/"}, "author": {"@type": "Person", "name": "Macuto", "jobTitle": "Fundador de Macuto Music", "worksFor": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com"}}, "publisher": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com", "logo": {"@type": "ImageObject", "url": "https://macutomusic.com/assets/logo.jpg"}}, "image": "https://macutomusic.com/assets/radar/og-grammy-2027-nominados-musica-urbana-mejor-cancion-latina.jpg"}, {"@type": "FAQPage", "mainEntityOfPage": {"@id": "https://macutomusic.com/radar/grammy-2027-nominados-musica-urbana-mejor-cancion-latina/"}, "mainEntity": [{"@type": "Question", "name": "¿Qué es la nueva categoría Mejor Canción Latina de los Grammy?", "acceptedAnswer": {"@type": "Answer", "text": "Es Best Latin Song, creada por la Academia para 2027. Premia a los compositores de una canción nueva con al menos el 51 % de la letra en español. Hasta ahora el campo latino de los Grammy solo tenía categorías de álbum. Sus cinco primeras nominadas son «Ahí», «¿Cómo se ama?», «Hasta Jesús Tuvo un Mal Día», «La Perla» y «Niño»."}}, {"@type": "Question", "name": "¿Cuándo es la votación final de los Grammy 2027?", "acceptedAnswer": {"@type": "Answer", "text": "La votación final de los socios de la Academia de la Grabación va del 10 de diciembre de 2026 al 7 de enero de 2027, y la gala de la 69ª edición será el domingo 7 de febrero de 2027 en Los Ángeles. Entran las grabaciones publicadas entre el 31 de agosto de 2025 y el 28 de agosto de 2026, en 100 categorías."}}, {"@type": "Question", "name": "¿Puede competir en los Grammy 2027 una canción publicada después del 28 de agosto de 2026?", "acceptedAnswer": {"@type": "Answer", "text": "No. La ventana de 2027 cerró el 28 de agosto de 2026, y la inscripción, una semana antes. Lo que se publique a partir del 29 de agosto de 2026 jugará, previsiblemente, en el ciclo de 2028. Además, un artista suelto no inscribe su música: lo hace un socio de la Academia o una empresa registrada, como un sello o una distribuidora."}}, {"@type": "Question", "name": "¿Qué necesita un compositor para optar a Mejor Canción Latina?", "acceptedAnswer": {"@type": "Answer", "text": "El artículo pide tres cosas: créditos limpios desde el primer día, porque si en la ficha de la distribuidora no apareces como compositor, para la Academia no existes; tener presente el calendario de inscripción, y alguien que inscriba tu música, como tu sello o tu distribuidora. Nada de eso basta para una nominación, pero evita que el papeleo te deje fuera."}}]}]}</script>
@@ -40,8 +42,8 @@
     <a href="/preguntas-frecuentes/">Dudas</a>
     <a href="/radar/" class="btn btn-ghost" aria-current="true">RADAR</a>
     <a href="/listas/" class="btn btn-ghost">LISTAS</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Instagram</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Instagram</a>
   </div>
 </div></nav>
 <main id="main" class="rx">
@@ -276,30 +278,36 @@
 </section>
 </article>
 </main>
-<!-- PIE · 11-oct-2026 (Macuto: «busca simpleza y no todo tan apelotonado, que se vean elementos web que permitan ver que es notable»).
-     El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
-     llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
-     (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
+<!-- PIE: copia del pie de la portada publicada (radar_build.py, pie_portada()). Se cambia en index.html, no aquí. -->
+<footer class="site pie pie--tres"><div class="wrap">
   <div class="pie__cierre">
     <p>¿Hablamos de tu música?</p>
     <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple">Escríbenos por Instagram <span aria-hidden="true">→</span></a>
   </div>
-  <a class="pie__firma" href="/" aria-label="Macuto Music, ir a la portada"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="/radar/">RADAR</a></li>
-      <li><a href="/listas/">LISTAS</a></li>
-      <li><a href="/portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/radar/">RADAR</a></li>
+        <li><a href="/listas/">LISTAS</a></li>
+        <li><a href="/portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
-    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
   </div>
 </div></footer>

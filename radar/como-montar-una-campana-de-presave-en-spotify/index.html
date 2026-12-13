@@ -18,10 +18,12 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
 <link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/portada.css?v=9cc6c69d">
+<link rel="stylesheet" href="/pie-portada.css?v=d4a72bf0">
 <link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/movimiento.css?v=b88bbf82"></noscript>
 <link rel="stylesheet" href="/respuestas.css?v=c69be2c3">
-<link rel="stylesheet" href="/radar/radar.css?v=064c357e">
+<link rel="stylesheet" href="/radar/radar.css?v=d893d2e9">
 <script defer src="/movimiento.js?v=cde189d0"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Presave y campaña de lanzamiento: cómo preparar el terreno antes del día uno", "description": "Qué es el presave, cómo afecta al algoritmo de Spotify y cómo estructurar tu campaña de lanzamiento si eres artista independiente en España o Latam.", "datePublished": "2026-07-28", "dateModified": "2026-11-24", "inLanguage": "es", "articleSection": "Playbook", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://macutomusic.com/radar/como-montar-una-campana-de-presave-en-spotify/"}, "author": {"@type": "Person", "name": "Macuto", "jobTitle": "Fundador de Macuto Music", "worksFor": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com"}}, "publisher": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com", "logo": {"@type": "ImageObject", "url": "https://macutomusic.com/assets/logo.jpg"}}, "image": "https://macutomusic.com/assets/radar/og-como-montar-una-campana-de-presave-en-spotify.jpg"}, {"@type": "FAQPage", "mainEntityOfPage": {"@id": "https://macutomusic.com/radar/como-montar-una-campana-de-presave-en-spotify/"}, "mainEntity": [{"@type": "Question", "name": "¿Con cuánta antelación hay que presentar la canción en Spotify for Artists?", "acceptedAnswer": {"@type": "Answer", "text": "Con al menos siete días de antelación respecto a la fecha de lanzamiento. Según la documentación oficial de soporte de Spotify, sin ese pitch previo pierdes la elegibilidad para Release Radar. Conviene hacerlo en cuanto tengas la fecha confirmada, desde la pestaña Music de artists.spotify.com."}}, {"@type": "Question", "name": "¿Qué herramienta de presave puedo usar?", "acceptedAnswer": {"@type": "Answer", "text": "Si distribuyes con DistroKid, su HyperFollow es la opción más rápida y sin coste adicional. Si quieres capturar emails, hacer tests A/B o integrar píxeles de retargeting para Meta Ads, el artículo cita Feature.fm y Linkfire. Spotify también ofrece Countdown Pages para álbumes y EPs, no para sencillos."}}, {"@type": "Question", "name": "¿Qué porcentaje de guardados necesito para llegar a Discover Weekly?", "acceptedAnswer": {"@type": "Answer", "text": "Según datos de Chartlex sobre más de 2.400 campañas, superar un 20% de tasa de guardados sobre oyentes únicos es el umbral más consistente para el salto hacia Discover Weekly y otros sistemas de recomendación. El artículo aclara que el presave no garantiza nada por sí solo."}}, {"@type": "Question", "name": "¿Qué hago el día del lanzamiento y después?", "acceptedAnswer": {"@type": "Answer", "text": "El día del estreno conviene activar a tu comunidad en las primeras horas, porque las primeras 24 horas son las más determinantes para el algoritmo: historias con enlace directo a Spotify y aviso a quien hizo presave. Después, si usaste una herramienta que capta correos, exporta la lista de emails y analiza los datos."}}]}]}</script>
@@ -39,8 +41,8 @@
     <a href="/preguntas-frecuentes/">Dudas</a>
     <a href="/radar/" class="btn btn-ghost" aria-current="true">RADAR</a>
     <a href="/listas/" class="btn btn-ghost">LISTAS</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Instagram</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Instagram</a>
   </div>
 </div></nav>
 <main id="main" class="rx">
@@ -170,30 +172,36 @@
 </section>
 </article>
 </main>
-<!-- PIE · 11-oct-2026 (Macuto: «busca simpleza y no todo tan apelotonado, que se vean elementos web que permitan ver que es notable»).
-     El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
-     llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
-     (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
+<!-- PIE: copia del pie de la portada publicada (radar_build.py, pie_portada()). Se cambia en index.html, no aquí. -->
+<footer class="site pie pie--tres"><div class="wrap">
   <div class="pie__cierre">
     <p>¿Hablamos de tu música?</p>
     <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple">Escríbenos por Instagram <span aria-hidden="true">→</span></a>
   </div>
-  <a class="pie__firma" href="/" aria-label="Macuto Music, ir a la portada"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="/radar/">RADAR</a></li>
-      <li><a href="/listas/">LISTAS</a></li>
-      <li><a href="/portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/radar/">RADAR</a></li>
+        <li><a href="/listas/">LISTAS</a></li>
+        <li><a href="/portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
-    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
   </div>
 </div></footer>

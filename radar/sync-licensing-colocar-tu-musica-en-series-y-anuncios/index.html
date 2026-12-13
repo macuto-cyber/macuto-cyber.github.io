@@ -18,10 +18,12 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
 <link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/portada.css?v=9cc6c69d">
+<link rel="stylesheet" href="/pie-portada.css?v=d4a72bf0">
 <link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/movimiento.css?v=b88bbf82"></noscript>
 <link rel="stylesheet" href="/respuestas.css?v=c69be2c3">
-<link rel="stylesheet" href="/radar/radar.css?v=064c357e">
+<link rel="stylesheet" href="/radar/radar.css?v=d893d2e9">
 <script defer src="/movimiento.js?v=cde189d0"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sync licensing: cómo colocar tu música en series y anuncios (y por qué paga más que un año de streams)", "description": "Guía de sync licensing para colocar tu música en series y anuncios: los dos derechos que debes limpiar, qué buscan los supervisores y cómo empezar.", "datePublished": "2026-07-07", "dateModified": "2026-11-24", "inLanguage": "es", "articleSection": "Industria", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://macutomusic.com/radar/sync-licensing-colocar-tu-musica-en-series-y-anuncios/"}, "author": {"@type": "Person", "name": "Macuto", "jobTitle": "Fundador de Macuto Music", "worksFor": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com"}}, "publisher": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com", "logo": {"@type": "ImageObject", "url": "https://macutomusic.com/assets/logo.jpg"}}, "image": "https://macutomusic.com/assets/radar/og-sync-licensing-colocar-tu-musica-en-series-y-anuncios.jpg"}, {"@type": "FAQPage", "mainEntityOfPage": {"@id": "https://macutomusic.com/radar/sync-licensing-colocar-tu-musica-en-series-y-anuncios/"}, "mainEntity": [{"@type": "Question", "name": "¿Cuánto paga el sync licensing?", "acceptedAnswer": {"@type": "Answer", "text": "Según la guía de Chartlex citada en el artículo, en 2026 un anuncio nacional de televisión con uso destacado se mueve entre 15.000 y 150.000 dólares, y una serie original de streaming paga entre 3.000 y 15.000 dólares por episodio cuando el tema es protagonista. Los videojuegos van de 2.000 a 20.000 dólares por licencia completa."}}, {"@type": "Question", "name": "¿Qué significa que una canción es one-stop?", "acceptedAnswer": {"@type": "Answer", "text": "Un tema es one-stop cuando una sola persona o entidad controla máster y composición y puede autorizar todo de una vez. Si escribes y grabas tu propia música y administras tu edición, lo eres por naturaleza. Es una ventaja porque, si los derechos están repartidos, hay que firmar varias licencias hasta reunir el 100%."}}, {"@type": "Question", "name": "¿Qué piden los supervisores musicales para elegir un tema?", "acceptedAnswer": {"@type": "Answer", "text": "Según el artículo, cuatro cosas no negociables: temas limpios de derechos, versiones instrumentales y stems disponibles, metadata completa y másters mix-ready. La metadata incluye género, mood, BPM, tonalidad, instrumentación, de 3 a 5 descriptores de ambiente y datos legales como autores, editorial, ISRC, ISWC, PRO y porcentajes de reparto."}}, {"@type": "Question", "name": "¿Necesito estar en la SGAE para hacer sync?", "acceptedAnswer": {"@type": "Answer", "text": "El artículo recomienda darte de alta como autor en tu PRO (SGAE en España) y registrar cada obra; Chartlex señala la inscripción como requisito previo para colocar música. Pero el derecho de sincronización no es de gestión colectiva obligatoria: cada titular autoriza caso por caso, y la SGAE interviene sobre todo como intermediaria."}}]}]}</script>
@@ -39,8 +41,8 @@
     <a href="/preguntas-frecuentes/">Dudas</a>
     <a href="/radar/" class="btn btn-ghost" aria-current="true">RADAR</a>
     <a href="/listas/" class="btn btn-ghost">LISTAS</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Instagram</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Instagram</a>
   </div>
 </div></nav>
 <main id="main" class="rx">
@@ -197,30 +199,36 @@
 </section>
 </article>
 </main>
-<!-- PIE · 11-oct-2026 (Macuto: «busca simpleza y no todo tan apelotonado, que se vean elementos web que permitan ver que es notable»).
-     El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
-     llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
-     (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
+<!-- PIE: copia del pie de la portada publicada (radar_build.py, pie_portada()). Se cambia en index.html, no aquí. -->
+<footer class="site pie pie--tres"><div class="wrap">
   <div class="pie__cierre">
     <p>¿Hablamos de tu música?</p>
     <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple">Escríbenos por Instagram <span aria-hidden="true">→</span></a>
   </div>
-  <a class="pie__firma" href="/" aria-label="Macuto Music, ir a la portada"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="/radar/">RADAR</a></li>
-      <li><a href="/listas/">LISTAS</a></li>
-      <li><a href="/portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/radar/">RADAR</a></li>
+        <li><a href="/listas/">LISTAS</a></li>
+        <li><a href="/portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
-    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
   </div>
 </div></footer>

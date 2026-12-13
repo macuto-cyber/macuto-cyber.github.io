@@ -18,10 +18,12 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
 <link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/portada.css?v=9cc6c69d">
+<link rel="stylesheet" href="/pie-portada.css?v=d4a72bf0">
 <link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/movimiento.css?v=b88bbf82"></noscript>
 <link rel="stylesheet" href="/respuestas.css?v=c69be2c3">
-<link rel="stylesheet" href="/radar/radar.css?v=064c357e">
+<link rel="stylesheet" href="/radar/radar.css?v=d893d2e9">
 <script defer src="/movimiento.js?v=cde189d0"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cómo hacer campañas de Meta Ads para música: la guía que no simplifica", "description": "Guía práctica de Meta Ads para músicos: píxel, fase de aprendizaje, presupuesto mínimo real y cómo leer los datos para que cada euro trabaje.", "datePublished": "2026-08-16", "dateModified": "2026-11-24", "inLanguage": "es", "articleSection": "Playbook", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://macutomusic.com/radar/como-hacer-campanas-de-meta-ads-para-musica/"}, "author": {"@type": "Person", "name": "Macuto", "jobTitle": "Fundador de Macuto Music", "worksFor": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com"}}, "publisher": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com", "logo": {"@type": "ImageObject", "url": "https://macutomusic.com/assets/logo.jpg"}}, "image": "https://macutomusic.com/assets/radar/og-como-hacer-campanas-de-meta-ads-para-musica.jpg"}, {"@type": "FAQPage", "mainEntityOfPage": {"@id": "https://macutomusic.com/radar/como-hacer-campanas-de-meta-ads-para-musica/"}, "mainEntity": [{"@type": "Question", "name": "¿Cuánto presupuesto diario necesito en Meta Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Para la fase de aprendizaje, el artículo recomienda al menos 20-50 € por día durante la primera semana de una campaña nueva, o consolidar conjuntos si el presupuesto es limitado. En sus pasos prácticos indica un presupuesto diario de al menos 10-15 €. Cuatro conjuntos con 3 € cada uno son peores que uno con 12 €."}}, {"@type": "Question", "name": "¿Qué audiencia debo elegir para promocionar mi canción?", "acceptedAnswer": {"@type": "Answer", "text": "Elige de 3 a 5 artistas similares al tuyo con entre 100.000 y 5 millones de oyentes mensuales y apunta a una audiencia total de 1 a 3 millones de personas. Cuanto más limitas el alcance potencial, menos margen tiene el algoritmo para aprender."}}, {"@type": "Question", "name": "¿Por qué necesito la Conversion API además del píxel?", "acceptedAnswer": {"@type": "Answer", "text": "Por las restricciones de privacidad de iOS, el píxel de navegador pierde entre un 20 % y un 40 % de los eventos de conversión. La Conversion API los registra desde el servidor. Si gastas más de 300 € al mes sin ella, optimizas con datos incompletos. ToneDen y Feature.fm la soportan de forma nativa."}}, {"@type": "Question", "name": "¿Cuánto tiempo debo dejar correr la campaña sin tocarla?", "acceptedAnswer": {"@type": "Answer", "text": "Los primeros 7 días, porque modificar un conjunto de anuncios durante la fase de aprendizaje la reinicia desde cero. Después, mira el coste por clic al smart link, que si supera 0,35 € suele indicar un problema de creatividad, y el porcentaje de personas que pasan del smart link a Spotify."}}]}]}</script>
@@ -39,8 +41,8 @@
     <a href="/preguntas-frecuentes/">Dudas</a>
     <a href="/radar/" class="btn btn-ghost" aria-current="true">RADAR</a>
     <a href="/listas/" class="btn btn-ghost">LISTAS</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Instagram</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Instagram</a>
   </div>
 </div></nav>
 <main id="main" class="rx">
@@ -141,30 +143,36 @@
 </section>
 </article>
 </main>
-<!-- PIE · 11-oct-2026 (Macuto: «busca simpleza y no todo tan apelotonado, que se vean elementos web que permitan ver que es notable»).
-     El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
-     llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
-     (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
+<!-- PIE: copia del pie de la portada publicada (radar_build.py, pie_portada()). Se cambia en index.html, no aquí. -->
+<footer class="site pie pie--tres"><div class="wrap">
   <div class="pie__cierre">
     <p>¿Hablamos de tu música?</p>
     <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple">Escríbenos por Instagram <span aria-hidden="true">→</span></a>
   </div>
-  <a class="pie__firma" href="/" aria-label="Macuto Music, ir a la portada"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="/radar/">RADAR</a></li>
-      <li><a href="/listas/">LISTAS</a></li>
-      <li><a href="/portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/radar/">RADAR</a></li>
+        <li><a href="/listas/">LISTAS</a></li>
+        <li><a href="/portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
-    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
   </div>
 </div></footer>

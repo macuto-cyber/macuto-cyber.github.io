@@ -89,6 +89,8 @@
 /* botón del pie de los artículos (.pie__cierre vive en styles.css; solo lo usan las páginas del RADAR): misma escala */
 .pie__cierre .btn{padding:11px 22px;font-size:.92rem;border-radius:12px;box-shadow:0 8px 20px -10px rgba(94,23,235,.5)}
 .pie__cierre .btn:hover{box-shadow:0 12px 26px -10px rgba(94,23,235,.55)}
+/* 13-dic-2026: el pie de los artículos es el de la portada (tres columnas, pie--tres) con .pie__cierre encima: el aire entre los dos */
+footer.site.pie--tres .pie__cierre + .pie__top{margin-top:var(--pie-aire)}
 .rx-cta--art{padding:0;margin-top:56px}
 .rx-cta--art .rx-cta__in{grid-template-columns:minmax(0,1fr)}
 .rx-cta--art .rx-cta__in .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:18px}

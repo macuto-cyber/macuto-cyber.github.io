@@ -18,10 +18,12 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261120">
 <link rel="stylesheet" href="/styles.css?v=3ea836d8">
+<link rel="stylesheet" href="/portada.css?v=9cc6c69d">
+<link rel="stylesheet" href="/pie-portada.css?v=d4a72bf0">
 <link rel="stylesheet" href="/movimiento.css?v=b88bbf82" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/movimiento.css?v=b88bbf82"></noscript>
 <link rel="stylesheet" href="/respuestas.css?v=c69be2c3">
-<link rel="stylesheet" href="/radar/radar.css?v=064c357e">
+<link rel="stylesheet" href="/radar/radar.css?v=d893d2e9">
 <script defer src="/movimiento.js?v=cde189d0"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "El algoritmo de YouTube Shorts 2026 para músicos: se acabó el miedo a quemar tu canal", "description": "YouTube separa Shorts del vídeo largo. Así funciona el algoritmo de YouTube Shorts 2026 para músicos y cómo jugarlo si lanzas single esta semana.", "datePublished": "2026-07-05", "dateModified": "2026-11-24", "inLanguage": "es", "articleSection": "Plataformas", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://macutomusic.com/radar/algoritmo-youtube-shorts-2026-para-musicos/"}, "author": {"@type": "Person", "name": "Macuto", "jobTitle": "Fundador de Macuto Music", "worksFor": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com"}}, "publisher": {"@type": "Organization", "name": "Macuto Music", "url": "https://macutomusic.com", "logo": {"@type": "ImageObject", "url": "https://macutomusic.com/assets/logo.jpg"}}, "image": "https://macutomusic.com/assets/radar/og-algoritmo-youtube-shorts-2026-para-musicos.jpg"}, {"@type": "FAQPage", "mainEntityOfPage": {"@id": "https://macutomusic.com/radar/algoritmo-youtube-shorts-2026-para-musicos/"}, "mainEntity": [{"@type": "Question", "name": "¿Un Short malo perjudica mis vídeos largos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Según OutlierKit, YouTube ha separado ambos motores: un Short con mal rendimiento ya no penaliza la recomendación de tus vídeos largos, ni al revés. Son dos canales de crecimiento independientes que conviven en el mismo canal, y por eso Shorts sirve como laboratorio de ganchos."}}, {"@type": "Question", "name": "¿Cuántos Shorts debería subir a la semana?", "acceptedAnswer": {"@type": "Answer", "text": "La guía de OutlierKit recomienda un mínimo de 3-5 a la semana para crecer. Además, Tubefilter documentó en diciembre que Shorts publicados hacía más de 30 días sufrían caídas bruscas de visualizaciones, porque el sistema empuja el contenido reciente: un Short de marzo no te trae oyentes en julio."}}, {"@type": "Question", "name": "¿Qué señales mide YouTube en un Short?", "acceptedAnswer": {"@type": "Answer", "text": "Según OutlierKit, evalúa señales muy tempranas: la tasa de repetición en bucle, los compartidos y guardados, y lo que ocurre en el primer instante de visionado. Si no aparecen, el Short se apaga pronto. Por eso el artículo aconseja que la canción entre en los 3 primeros segundos."}}, {"@type": "Question", "name": "¿Cómo uso Shorts para probar los ganchos de un single?", "acceptedAnswer": {"@type": "Answer", "text": "Corta 4-5 ganchos distintos del single, como el estribillo, el drop, la frase más citable o el momento visual más fuerte, y publica cada uno como Short independiente. Compara retención, repeticiones y compartidos por Short. El gancho ganador también te indica qué fragmento usar en anuncios y presave."}}]}]}</script>
@@ -39,8 +41,8 @@
     <a href="/preguntas-frecuentes/">Dudas</a>
     <a href="/radar/" class="btn btn-ghost" aria-current="true">RADAR</a>
     <a href="/listas/" class="btn btn-ghost">LISTAS</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Escríbenos</a>
-    <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Escríbenos</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-desktop">Instagram</a>
+    <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener" class="btn btn-purple nav-cta-movil">Instagram</a>
   </div>
 </div></nav>
 <main id="main" class="rx">
@@ -165,30 +167,36 @@
 </section>
 </article>
 </main>
-<!-- PIE · 11-oct-2026 (Macuto: «busca simpleza y no todo tan apelotonado, que se vean elementos web que permitan ver que es notable»).
-     El mismo en la portada y en el RADAR (plantilla FOOTER de ~/.config/dap/radar_build.py); formularios, contrato, portal, legales y 404
-     llevan solo la línea .foot-legal. Estilos: styles.css («footer»). Cifras de redes comprobadas en vivo el 10-oct-2026; Instagram sin cifra
-     (son unos miles: no se mezcla con TikTok). .pie__cierre solo en los artículos: en la portada y en /radar/ el CTA final ya está justo encima. -->
-<footer class="site pie"><div class="wrap">
+<!-- PIE: copia del pie de la portada publicada (radar_build.py, pie_portada()). Se cambia en index.html, no aquí. -->
+<footer class="site pie pie--tres"><div class="wrap">
   <div class="pie__cierre">
     <p>¿Hablamos de tu música?</p>
     <a href="https://ig.me/m/macutomusic" target="_blank" rel="noopener" class="btn btn-purple">Escríbenos por Instagram <span aria-hidden="true">→</span></a>
   </div>
-  <a class="pie__firma" href="/" aria-label="Macuto Music, ir a la portada"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
-  <div class="pie__fila">
-    <nav class="pie__nav" aria-label="Pie de página"><ul>
-      <li><a href="/servicios/">Qué hacemos</a></li>
-      <li><a href="/artistas/">Artistas</a></li>
-      <li><a href="/opiniones/">Opiniones</a></li>
-      <li><a href="/radar/">RADAR</a></li>
-      <li><a href="/listas/">LISTAS</a></li>
-      <li><a href="/portal/">Portal DAP</a></li>
-      <li><a href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></li>
-    </ul></nav>
-    <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+  <div class="pie__top">
+    <div class="pie__col">
+      <p class="pie__et">Quiénes somos</p>
+      <p class="pie__quien"><span data-nosnippet>Macuto Music es un equipo de A&amp;R, label managers y dirección creativa con base en Madrid que descubre y hace crecer a artistas de música urbana en España y Latinoamérica. Su sello en México es Semya Records.</span></p>
+    </div>
+    <div class="pie__col">
+      <p class="pie__et">Explora</p>
+      <nav class="pie__nav" aria-label="Pie de página"><ul>
+        <li><a href="/servicios/">Qué hacemos</a></li>
+        <li><a href="/artistas/">Artistas</a></li>
+        <li><a href="/opiniones/">Opiniones</a></li>
+        <li><a href="/radar/">RADAR</a></li>
+        <li><a href="/listas/">LISTAS</a></li>
+        <li><a href="/portal/">Portal DAP</a></li>
+      </ul></nav>
+    </div>
+    <div class="pie__col pie__col--contacto">
+      <div><p class="pie__et">Escríbenos</p><a class="pie__mail" href="mailto:macuto@macutomusic.com">macuto@macutomusic.com</a></div>
+      <a class="pie__arriba" href="#main"><span class="pie__arriba-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-6.5 6.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Volver arriba</a>
+    </div>
   </div>
+  <a class="pie__firma" href="#main" aria-label="Macuto Music, volver arriba"><span aria-hidden="true"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">c</span><span style="--i:3">u</span><span style="--i:4">t</span><span style="--i:5">o</span><span class="pie__hueco" style="--i:6"></span><span style="--i:7">M</span><span style="--i:8">u</span><span style="--i:9">s</span><span style="--i:10">i</span><span style="--i:11">c</span></span></a>
   <div class="foot-legal">
-    <span>© 2026 Macuto Music · Titular: Angelo Jordan Gutiérrez Luis · Madrid</span>
+    <span>© 2026 Macuto Music · Madrid</span>
     <span><a href="/aviso-legal.html">Aviso legal y condiciones</a> · <a href="/privacidad.html">Privacidad y cookies</a></span>
   </div>
 </div></footer>
