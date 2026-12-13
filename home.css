@@ -334,5 +334,15 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .evento__estreno figcaption{padding:12px 2px 0}
 .evento__estreno .video-h__marco > video:not([controls]){background:transparent}
 
+/* §28 · SEMYA Records Camp (13-dic-2026, Macuto: «un punto justo arribita» del Open Camp CDMX). Mismo esquema que §27 (aftermovie en .video-h y
+   clips en .evento__fotos--4, aquí ya recortados a 3:4); en escritorio se ven 4 y «Ver más del camp» abre los otros 4 (data-desde="4").
+   Debajo, los 22 invitados como chips que enlazan a su Instagram. */
+@media (min-width:601px){.js #semya-fotos.plegada > :nth-child(n+5){display:none}}
+.semya-inv{margin-top:26px}
+.semya-inv h4{font:700 1rem 'Poppins','Poppins Reserva',sans-serif;color:var(--ink);margin:0 0 12px}
+.semya-inv ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.semya-inv a{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .88rem/1.2 'Inter',sans-serif;text-decoration:none;transition:border-color .2s,color .2s}
+.semya-inv a:hover{border-color:var(--line-strong);color:var(--purple)}
+
 /* 24-nov-2026 · «Lo que trabajamos contigo» con 14 tarjetas (4 anchas): en 2 columnas, dense rellena el hueco que dejaría una ancha tras una sola. */
 #servicios .bento{grid-auto-flow:row dense}
