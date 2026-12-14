@@ -33,6 +33,7 @@
 
 /* ---------- resultados reales sobre negro, como «Qué hacemos» y «Nuestra visión» (Macuto, 14-dic 20:10) ---------- */
 .mqd-oscura{background:#0b0a14;color:#fff}
+.mqd-oscura + .mqd-pilares-sec{border-top:1px solid rgba(255,255,255,.1)}  /* Qué hacemos va justo después (14-dic 20:45): dos negras seguidas, con una línea fina entre ellas */
 .mqd-oscura .eyebrow{color:#c9b8f5}
 .mqd-oscura .eyebrow::before{background:#A887FF}
 .mqd-oscura .sec-head h2{color:#fff}
