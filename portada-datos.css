@@ -26,11 +26,11 @@
 @media (max-width:860px){.mqd-pilares{grid-template-columns:1fr;gap:30px}}
 
 /* ---------- resultados reales sobre negro, como «Qué hacemos» y «Nuestra visión» (Macuto, 14-dic 20:10) ---------- */
-.mqd-oscura{background:#0b0a14;color:#fff}.mqd-oscura .eyebrow{color:#c9b8f5}
+.mqd-oscura{background:#17102e;color:#fff}.mqd-oscura .eyebrow{color:#c9b8f5}
 .mqd-oscura .eyebrow::before{background:#A887FF}
 .mqd-oscura .sec-head h2{color:#fff}
 .mqd-oscura .sec-head p{color:rgba(255,255,255,.72)}
-.mqd-oscura .shot{background:#16141f;border-color:rgba(255,255,255,.1);box-shadow:none}
+.mqd-oscura .shot{background:#221a40;border-color:rgba(255,255,255,.1);box-shadow:none}
 .mqd-oscura .shot img{border-bottom-color:rgba(255,255,255,.08)}
 .mqd-oscura .shot figcaption b{color:#fff}
 .mqd-oscura .shot figcaption span{color:rgba(255,255,255,.64)}
@@ -39,7 +39,7 @@
 .mqd-oscura .ver-mas:focus-visible{outline-color:#fff}
 
 /* ---------- artistas sobre negro (Macuto, 14-dic 21:02: «esta en negro»; la portada alterna blanco y negro sección a sección) ---------- */
-.mqd-oscura .artist,.mqd-oscura .rcard{background:#16141f;border-color:rgba(255,255,255,.1);box-shadow:none}
+.mqd-oscura .artist,.mqd-oscura .rcard{background:#221a40;border-color:rgba(255,255,255,.1);box-shadow:none}
 .mqd-oscura .artist:hover,.mqd-oscura .rcard:hover{border-color:rgba(168,135,255,.45);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .mqd-oscura .artist .bd b,.mqd-oscura .rcard b{color:#fff}
 .mqd-oscura .artist .bd .country{color:rgba(255,255,255,.6)}
@@ -47,3 +47,10 @@
 .mqd-oscura .rcard span{color:#c9b8f5}
 .mqd-oscura .mqd-mas a{color:#fff}
 .mqd-oscura .mqd-mas a:focus-visible{outline-color:#fff}
+
+/* ---------- morado oscuro en vez de negro (Macuto, 14-dic 21:10: «el negro ha de ser ese morado oscuro que hemos usado otras
+   veces, porque el negro es muy marcado»). Es #17102e, la tinta de la marca (--ink) y el pie del resto de la web. Deshace el
+   «nada de morado oscuro» del 30-nov (portada.css): resultados, artistas, visión, paso 1 y pie, todos del mismo tono. ---------- */
+.vision{background:#17102e}
+.mq-cta{background:#17102e}
+footer.site{--pie-tinta:#17102e}
