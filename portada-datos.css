@@ -30,3 +30,17 @@
 .mqd-pilares-sec .mqd-mas a{color:#fff}
 .mqd-pilares-sec .mqd-mas a:focus-visible{outline-color:#fff}
 @media (max-width:860px){.mqd-pilares{grid-template-columns:1fr;gap:30px}}
+
+/* ---------- resultados reales sobre negro, como «Qué hacemos» y «Nuestra visión» (Macuto, 14-dic 20:10) ---------- */
+.mqd-oscura{background:#0b0a14;color:#fff}
+.mqd-oscura .eyebrow{color:#c9b8f5}
+.mqd-oscura .eyebrow::before{background:#A887FF}
+.mqd-oscura .sec-head h2{color:#fff}
+.mqd-oscura .sec-head p{color:rgba(255,255,255,.72)}
+.mqd-oscura .shot{background:#16141f;border-color:rgba(255,255,255,.1);box-shadow:none}
+.mqd-oscura .shot img{border-bottom-color:rgba(255,255,255,.08)}
+.mqd-oscura .shot figcaption b{color:#fff}
+.mqd-oscura .shot figcaption span{color:rgba(255,255,255,.64)}
+.mqd-oscura .ver-mas{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.mqd-oscura .ver-mas:hover{border-color:#fff;color:#fff}
+.mqd-oscura .ver-mas:focus-visible{outline-color:#fff}
