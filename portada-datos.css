@@ -74,7 +74,22 @@ footer.site{--pie-tinta:#17102e}
 footer.site.pie{border-radius:var(--mqd-radio) var(--mqd-radio) 0 0;
   background:var(--mqd-grano),radial-gradient(70% 70% at 50% 0%,rgba(94,23,235,.24),rgba(94,23,235,0) 72%),var(--mqd-osc);
   background-size:240px 240px,auto,auto;background-blend-mode:overlay,normal,normal}
-.stats-band{border-bottom:0}
+/* 14-dic 22:50, Macuto: «de abajo en morado oscuro como está a arriba en blanco, hasta la zona de los números en morado oscuro y la
+   primera sección en blanco». El héroe queda en blanco y las cifras ABREN el primer panel oscuro, que sigue sin costura con Resultados
+   (las cifras arriba con las esquinas redondeadas y el brillo; Resultados abajo con las suyas y la sombra). Sigue la alternancia:
+   héroe blanco · CIFRAS + RESULTADOS · qué hacemos · ARTISTAS · cómo · VISIÓN · paso 1 · EVENTOS · ver más · PIE. */
+.stats-band{margin-inline:var(--mqd-borde);border-bottom:0;border-radius:var(--mqd-radio) var(--mqd-radio) 0 0;overflow:clip;
+  background:var(--mqd-grano),radial-gradient(75% 95% at 50% 0%,rgba(94,23,235,.3),rgba(94,23,235,0) 72%),var(--mqd-osc);
+  background-size:240px 240px,auto,auto;background-blend-mode:overlay,normal,normal;padding:clamp(56px,6vw,80px) 0 clamp(40px,4vw,56px)}
+.stats-band + #resultados{border-radius:0 0 var(--mqd-radio) var(--mqd-radio);position:relative;margin-top:-2px;  /* -2px: tapa la rendija clara que deja el antialias en la costura cuando cae en medio píxel */
+  padding-top:clamp(40px,4.5vw,64px);
+  background:var(--mqd-grano),var(--mqd-osc);background-size:240px 240px,auto;background-blend-mode:overlay,normal;
+  box-shadow:0 50px 110px -60px rgba(94,23,235,.5)}
+.stats-band .eyebrow{color:#c9b8f5}
+.stats-band .eyebrow::before,.stats-band .stats-eyebrow .eyebrow::after{background:#A887FF}
+.stats-band .stat b{color:#fff}
+.stats-band .stat span{color:rgba(255,255,255,.72)}
+.stats-band .stats-grid{padding-bottom:clamp(40px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.1)}
 
 /* Paso 1 sobre blanco: texto en tinta, botón morado como el de la cabecera (index.html: mq-ig sin --claro). */
 .mq-cta.mq-cta--dm{background:var(--bg);color:var(--ink)}
