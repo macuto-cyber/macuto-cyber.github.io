@@ -15,26 +15,18 @@
 @media (min-width:601px){.mqd-roster{--por:6}}
 @media (max-width:600px){.mqd-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mqd-roster .rcard b{font-size:.8rem}.mqd-roster .rcard span{font-size:.7rem}}
 
-/* ---------- qué hacemos: 3 pilares sobre negro ---------- */
-.mqd-pilares-sec{background:#0b0a14;color:#fff}
-.mqd-pilares-sec .eyebrow{color:#c9b8f5}
-.mqd-pilares-sec .eyebrow::before{background:#A887FF}
-.mqd-pilares-sec .sec-head h2{color:#fff}
-.mqd-pilares-sec .sec-head p{color:rgba(255,255,255,.72)}
+/* ---------- qué hacemos: 3 pilares sobre blanco (Macuto, 14-dic 21:02: «esta parte en blanco»; antes iba sobre negro) ---------- */
+.mqd-pilares-sec{background:var(--bg)}
 .mqd-pilares{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px)}
-.mqd-pilares li{border-top:1px solid rgba(255,255,255,.22);padding-top:26px}
-.mqd-pilares__n{display:block;font:600 .9rem/1 'Poppins','Poppins Reserva',sans-serif;letter-spacing:.08em;color:#A887FF}
-.mqd-pilares h3{margin:18px 0 12px;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.06;letter-spacing:-.03em;color:#fff}
-.mqd-pilares p{margin:0;color:rgba(255,255,255,.7);max-width:24rem;font-size:.98rem}
+.mqd-pilares li{border-top:1px solid var(--line-strong);padding-top:26px}
+.mqd-pilares__n{display:block;font:600 .9rem/1 'Poppins','Poppins Reserva',sans-serif;letter-spacing:.08em;color:var(--purple)}
+.mqd-pilares h3{margin:18px 0 12px;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.06;letter-spacing:-.03em;color:var(--ink)}
+.mqd-pilares p{margin:0;color:var(--text);max-width:24rem;font-size:.98rem}
 .mqd-pilares-sec .mqd-mas{margin-top:48px}
-.mqd-pilares-sec .mqd-mas a{color:#fff}
-.mqd-pilares-sec .mqd-mas a:focus-visible{outline-color:#fff}
 @media (max-width:860px){.mqd-pilares{grid-template-columns:1fr;gap:30px}}
 
 /* ---------- resultados reales sobre negro, como «Qué hacemos» y «Nuestra visión» (Macuto, 14-dic 20:10) ---------- */
-.mqd-oscura{background:#0b0a14;color:#fff}
-.mqd-oscura + .mqd-pilares-sec{border-top:1px solid rgba(255,255,255,.1)}  /* Qué hacemos va justo después (14-dic 20:45): dos negras seguidas, con una línea fina entre ellas */
-.mqd-oscura .eyebrow{color:#c9b8f5}
+.mqd-oscura{background:#0b0a14;color:#fff}.mqd-oscura .eyebrow{color:#c9b8f5}
 .mqd-oscura .eyebrow::before{background:#A887FF}
 .mqd-oscura .sec-head h2{color:#fff}
 .mqd-oscura .sec-head p{color:rgba(255,255,255,.72)}
@@ -45,3 +37,13 @@
 .mqd-oscura .ver-mas{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .mqd-oscura .ver-mas:hover{border-color:#fff;color:#fff}
 .mqd-oscura .ver-mas:focus-visible{outline-color:#fff}
+
+/* ---------- artistas sobre negro (Macuto, 14-dic 21:02: «esta en negro»; la portada alterna blanco y negro sección a sección) ---------- */
+.mqd-oscura .artist,.mqd-oscura .rcard{background:#16141f;border-color:rgba(255,255,255,.1);box-shadow:none}
+.mqd-oscura .artist:hover,.mqd-oscura .rcard:hover{border-color:rgba(168,135,255,.45);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.mqd-oscura .artist .bd b,.mqd-oscura .rcard b{color:#fff}
+.mqd-oscura .artist .bd .country{color:rgba(255,255,255,.6)}
+.mqd-oscura .artist .bd .li{color:#d6c8ff;background:rgba(168,135,255,.16)}
+.mqd-oscura .rcard span{color:#c9b8f5}
+.mqd-oscura .mqd-mas a{color:#fff}
+.mqd-oscura .mqd-mas a:focus-visible{outline-color:#fff}
