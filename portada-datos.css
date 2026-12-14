@@ -1,0 +1,32 @@
+/* Portada v2 (14-dic-2026, orden de Macuto). Solo la carga index.html, después de styles/home/portada/pie-portada.
+   Estilos de lo que la web original no tenía: el enlace «Ver …» al pie de un bloque, el roster corto de #artistas
+   y «Qué hacemos» en 3 pilares. Lo demás (cifras, resultados, cómo, visión, dudas, paso 1, RADAR, eventos, ver más) va con sus hojas de siempre.
+   Marca: #5E17EB, Poppins en títulos e Inter en el cuerpo (las fuentes ya las carga styles.css). */
+
+/* ---------- enlace «Ver …» al pie de un bloque ---------- */
+.mqd-mas{margin:34px 0 0}
+.mqd-mas a{display:inline-flex;align-items:center;gap:10px;font:600 .98rem/1.2 'Poppins','Poppins Reserva',sans-serif;color:var(--purple);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:4px}
+.mqd-mas a::after{content:"→";transition:transform .25s var(--ease)}
+.mqd-mas a:hover::after{transform:translateX(4px)}
+.mqd-mas a:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:2px}
+
+/* ---------- artistas: 3 destacados + 6 del roster; los 21, en /artistas/ ---------- */
+.mqd-roster{margin-top:20px}
+@media (min-width:601px){.mqd-roster{--por:6}}
+@media (max-width:600px){.mqd-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mqd-roster .rcard b{font-size:.8rem}.mqd-roster .rcard span{font-size:.7rem}}
+
+/* ---------- qué hacemos: 3 pilares sobre negro ---------- */
+.mqd-pilares-sec{background:#0b0a14;color:#fff}
+.mqd-pilares-sec .eyebrow{color:#c9b8f5}
+.mqd-pilares-sec .eyebrow::before{background:#A887FF}
+.mqd-pilares-sec .sec-head h2{color:#fff}
+.mqd-pilares-sec .sec-head p{color:rgba(255,255,255,.72)}
+.mqd-pilares{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px)}
+.mqd-pilares li{border-top:1px solid rgba(255,255,255,.22);padding-top:26px}
+.mqd-pilares__n{display:block;font:600 .9rem/1 'Poppins','Poppins Reserva',sans-serif;letter-spacing:.08em;color:#A887FF}
+.mqd-pilares h3{margin:18px 0 12px;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.06;letter-spacing:-.03em;color:#fff}
+.mqd-pilares p{margin:0;color:rgba(255,255,255,.7);max-width:24rem;font-size:.98rem}
+.mqd-pilares-sec .mqd-mas{margin-top:48px}
+.mqd-pilares-sec .mqd-mas a{color:#fff}
+.mqd-pilares-sec .mqd-mas a:focus-visible{outline-color:#fff}
+@media (max-width:860px){.mqd-pilares{grid-template-columns:1fr;gap:30px}}
