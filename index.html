@@ -511,7 +511,9 @@
 
 <!-- (14-dic-2026, 21:20) Macuto: «quita el apartado de dudas frecuentes». Fuera la sección #faq y el JSON-LD FAQPage del <head>
      (Google pide que los datos estructurados coincidan con lo que se ve). Las dudas siguen en /preguntas-frecuentes/ (botón «Dudas» del menú).
-     ⚠️ aplicar_faq.py (09_Automatizaciones/web_faq_webinars) aún escribe aquí: si se publica así, falla con «no encuentro el JSON-LD FAQPage»; adaptarlo antes de usarlo. -->
+     aplicar_faq.py (09_Automatizaciones/web_faq_webinars) ya lo sabe desde el 14-dic a las 23:20: si la portada no lleva las dudas, no la toca y solo pone al día /preguntas-frecuentes/.
+     ⚠️ secciones_web.py y opiniones_web.py (09_Automatizaciones/macuto_web) sacaban /nosotros/, /servicios/, /como-trabajamos/, /artistas/, /preguntas-frecuentes/, /opiniones/ y
+     /como-entrar/ de las secciones de ESTA página: con la portada v2 paran con «la portada no tiene la sección final (CTA)» y no escriben nada. Adaptarlos antes de regenerar esas páginas. -->
 
 <!-- (30-nov-2026) Macuto eligió la maqueta B: el DM dibujado. Estilos en cta-dm.css. Conversación de ejemplo (artista inventada), rotulada como tal. -->
 <section class="mq-cta mq-cta--dm">
@@ -1177,9 +1179,6 @@
  function pinta(){t=false;var on=h.getBoundingClientRect().bottom<0&&f.getBoundingClientRect().top>innerHeight;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1;}
  function pide(){if(!t){t=true;requestAnimationFrame(pinta);}}
  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);pinta();})();
-(function(){var b=document.getElementById('mq-serv-btn'),s=document.getElementById('servicios');if(!b||!s)return;
- b.addEventListener('click',function(){var abre=s.classList.toggle('mq-serv-plegado')===false;b.setAttribute('aria-expanded',abre);
-  b.textContent=abre?'Ver menos':'Ver los 19 servicios';if(!abre)s.scrollIntoView({block:'start'});});})();
 </script>
 </body>
 </html>
