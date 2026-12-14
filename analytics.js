@@ -188,21 +188,47 @@
       '#mm-cookies .mmc-si{background:#5E17EB;color:#fff;box-shadow:0 8px 20px -10px rgba(94,23,235,.5)}' +
       '#mm-cookies .mmc-no{background:transparent;color:#cdc3ea;border:1.5px solid rgba(255,255,255,.3)}' +
       /* Móvil (10-oct-2026): compacto y pegado abajo para no tapar el botón principal del héroe. Misma lógica de consentimiento. */
-      '@media(max-width:600px){#mm-cookies{left:8px;right:8px;bottom:8px;padding:11px 13px;gap:9px;font-size:.78rem;line-height:1.42;border-radius:14px}' +
-      '#mm-cookies p{flex-basis:100%;min-width:0}#mm-cookies .mmc-b{flex:1}#mm-cookies button{flex:1;padding:8px 12px;min-height:44px;font-size:.85rem}}' +
+      /* 14-dic-2026: márgenes más finos (2 líneas desde 360 px: 105 px de alto en vez de 128), «Más info» con zona táctil de 44 px sin mover el texto,
+         y por encima de la barra fija de la portada (#mq-barra) en vez de taparla. */
+      '@media(max-width:600px){#mm-cookies{left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));padding:9px 11px;gap:8px;font-size:.78rem;line-height:1.42;border-radius:14px;transition:bottom .3s ease}' +
+      '#mm-cookies p{flex-basis:100%;min-width:0}#mm-cookies .mmc-b{flex:1}#mm-cookies button{flex:1;padding:8px 12px;min-height:44px;font-size:.85rem}' +
+      '#mm-cookies a{padding:15px 6px;margin:0 -6px}}' +
+      '@media(prefers-reduced-motion:reduce){#mm-cookies{transition:none}}' +
       '</style>' +
       '<p>Usamos cookies para mejorar tu experiencia y analizar el uso del sitio. Solo se activan si aceptas. ' +
       '<a href="/privacidad.html">Más info</a></p>' +
       '<div class="mmc-b"><button class="mmc-no" type="button">Rechazar</button>' +
       '<button class="mmc-si" type="button">Aceptar</button></div>';
     document.body.appendChild(b);
+    /* 14-dic-2026: mientras se ve el aviso, el final de la página puede subir por encima de él (hueco abajo en el body),
+       y si la barra fija de la portada (#mq-barra) está a la vista, el aviso se coloca encima de ella. */
+    var barra = document.getElementById('mq-barra'), padPrevio = document.body.style.paddingBottom, mo = null;
+    var padBase = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    var abajo0 = parseFloat(getComputedStyle(b).bottom) || 0;   // separación propia del aviso (CSS), leída antes de moverlo
+    function enBarra() { return barra && barra.classList.contains('on') && getComputedStyle(barra).display !== 'none'; }
+    function coloca() {
+      if (!b.isConnected) return;
+      var abajo = abajo0;
+      if (enBarra()) { abajo = parseFloat(getComputedStyle(barra).bottom) + barra.offsetHeight + 8; b.style.bottom = abajo + 'px'; }
+      else b.style.bottom = '';
+      // el hueco se calcula con la posición de destino, no con la de la transición en curso
+      document.body.style.paddingBottom = Math.round(padBase + abajo + b.offsetHeight + 8) + 'px';
+    }
+    function medida() { if (!enBarra()) { b.style.bottom = ''; abajo0 = parseFloat(getComputedStyle(b).bottom) || 0; } coloca(); }
+    function quita() {
+      b.remove(); document.body.style.paddingBottom = padPrevio;
+      if (mo) mo.disconnect(); removeEventListener('resize', medida);
+    }
+    if (barra && window.MutationObserver) { mo = new MutationObserver(coloca); mo.observe(barra, { attributes: true, attributeFilter: ['class'] }); }
+    addEventListener('resize', medida);
+    coloca();
     b.querySelector('.mmc-si').addEventListener('click', function () {
       try { localStorage.setItem(KEY, 'si'); } catch (e) {}
-      b.remove(); activar();
+      quita(); activar();
     });
     b.querySelector('.mmc-no').addEventListener('click', function () {
       try { localStorage.setItem(KEY, 'no'); } catch (e) {}
-      b.remove();
+      quita();
     });
   }
 

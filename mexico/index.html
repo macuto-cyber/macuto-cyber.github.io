@@ -79,7 +79,7 @@
     <p>El resumen del domingo en Estudios Noviembre. Dale al sonido.</p>
   </div>
   <div class="caso-estreno">
-    <div class="caso-video"><img src="/assets/mexico/mexico-open-camp-resumen-1280.webp" width="1280" height="720" alt="Artistas y productores trabajando en Estudios Noviembre durante el Open Camp CDMX" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" src="/assets/mexico/mexico-open-camp-resumen-720.mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+    <div class="caso-video"><img src="/assets/mexico/mexico-open-camp-resumen-1280.webp" width="1280" height="720" alt="Artistas y productores trabajando en Estudios Noviembre durante el Open Camp CDMX" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none"><source media="(max-width: 760px)" src="/assets/mexico/mexico-open-camp-resumen.mp4" type="video/mp4"><source src="/assets/mexico/mexico-open-camp-resumen-720.mp4" type="video/mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
   </div>
 </div></section>
 <section class="sec" id="viaje" aria-labelledby="viaje-t"><div class="wrap">
@@ -169,26 +169,28 @@
     [].forEach.call(document.querySelectorAll('.caso-video video'), function (v) { v.loop = false; v.controls = true; v.muted = false; });
     return;
   }
+  /* 14-dic: con «ahorro de datos» activado en el móvil no arrancan solos: se quedan en la foto hasta que tocan «Activar sonido». En el móvil (≤760 px) los clips grandes bajan en versión ligera (<source media>). */
+  var cx = navigator.connection, ahorro = !!(cx && (cx.saveData || /2g/.test(cx.effectiveType || '')));
   function juega(v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function marca(b, on) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Quitar sonido' : 'Activar sonido'; }
   [].forEach.call(document.querySelectorAll('.caso-sonido'), function (b) {
     b.addEventListener('click', function () {
       var v = b.parentNode.querySelector('video'), on = v.muted;
       [].forEach.call(document.querySelectorAll('.caso-sonido'), function (o) { if (o !== b) { o.parentNode.querySelector('video').muted = true; marca(o, false); } });
-      v.muted = !on; marca(b, on); juega(v);
+      v.muted = !on; marca(b, on); v.dataset.tocado = '1'; juega(v);
     });
   });
-  if (!('IntersectionObserver' in window)) { vs.forEach(juega); return; }
+  if (!('IntersectionObserver' in window)) { if (!ahorro) vs.forEach(juega); return; }
   var vis = [];
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target, i = vis.indexOf(v);
-      if (e.isIntersecting) { if (i < 0) vis.push(v); if (!document.hidden) juega(v); }
+      if (e.isIntersecting) { if (i < 0) vis.push(v); if (!document.hidden && (!ahorro || v.dataset.tocado)) juega(v); }
       else { if (i >= 0) vis.splice(i, 1); v.pause(); }
     });
   }, { rootMargin: '120px 0px' });
   vs.forEach(function (v) { io.observe(v); });
-  function reintenta() { vis.forEach(function (v) { if (v.paused) juega(v); }); }
+  function reintenta() { vis.forEach(function (v) { if (v.paused && (!ahorro || v.dataset.tocado)) juega(v); }); }
   ['touchend', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, reintenta, { passive: true }); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) reintenta(); });
   window.addEventListener('pageshow', reintenta);

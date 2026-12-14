@@ -91,7 +91,7 @@
         <span class="vision__pista-txt" aria-hidden="true">Sigue bajando para verlo en grande</span>
       </div>
       <div class="vision__marco">
-        <video class="vision__video" data-src="/assets/vision/mastermind-madrid-aftermovie-720.mp4" data-poster="/assets/vision/mastermind-madrid-poster-1280.webp" muted loop playsinline preload="none" aria-label="Aftermovie de la Mastermind de Madrid: artistas del DAP en la sala de control y grabando en cabina de PKO Studios"></video>
+        <video class="vision__video" data-src="/assets/vision/mastermind-madrid-aftermovie-720.mp4" data-src-movil="/assets/vision/mastermind-madrid-aftermovie-540.mp4" data-poster="/assets/vision/mastermind-madrid-poster-1280.webp" data-poster-movil="/assets/vision/mastermind-madrid-poster-640.webp" muted loop playsinline preload="none" aria-label="Aftermovie de la Mastermind de Madrid: artistas del DAP en la sala de control y grabando en cabina de PKO Studios"></video>
       </div>
       <div class="vision__botones">
         <button class="vision__sonido" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondas" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mudo" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Activar sonido</span></button>
@@ -114,18 +114,21 @@
     let cerca=!('IntersectionObserver' in window);
     addEventListener('scroll',()=>{ if(!raf && cerca && anima.matches) raf=requestAnimationFrame(pinta); },{passive:true});
     addEventListener('resize',pinta); anima.addEventListener('change',pinta); pinta();
+    // 14-dic: en el móvil (≤760 px) o con «ahorro de datos», el vídeo de 540 (7,8 MB) y el póster de 640 en vez del 720 (14,4 MB) y el póster de 1280
+    const cx=navigator.connection, ahorro=!!(cx && (cx.saveData || /2g/.test(cx.effectiveType||'')));
+    const ligero=()=>ahorro || matchMedia('(max-width: 760px)').matches;
     // el póster (60 KB) se pide algo más de una pantalla antes de llegar, no al cargar la portada
-    const poster=()=>{ if(v.dataset.poster && !v.getAttribute('poster')) v.poster=v.dataset.poster; };
+    const poster=()=>{ if(v.dataset.poster && !v.getAttribute('poster')) v.poster=(ligero() && v.dataset.posterMovil) || v.dataset.poster; };
     if('IntersectionObserver' in window){
       new IntersectionObserver(es=>{ cerca=es[0].isIntersecting; pinta(); },{rootMargin:innerHeight+'px 0px'}).observe(pista);
       const iop=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ poster(); iop.disconnect(); } },{rootMargin:Math.round(innerHeight*1.2)+'px 0px'}); iop.observe(s);
     } else poster();
-    const carga=()=>{ poster(); if(!v.getAttribute('src')) v.src=v.dataset.src; };
+    const carga=()=>{ poster(); if(!v.getAttribute('src')) v.src=(ligero() && v.dataset.srcMovil) || v.dataset.src; };
     const juega=()=>{ carga(); const q=v.play(); if(q) q.catch(()=>{}); };
     const rotula=()=>{ son.setAttribute('aria-pressed', v.muted?'false':'true'); son.querySelector('span').textContent = v.muted ? 'Activar sonido' : 'Silenciar'; };
     if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ dentro=e.isIntersecting;
-      if(dentro && (!quieto.matches || v.getAttribute('src'))) juega(); else if(!dentro) v.pause(); }),{rootMargin:'200px 0px'}).observe(s);
-    // 14-oct, Macuto: solo también en móvil («que se reproduzca todo»); con «reducir movimiento» (accesibilidad) espera a que pulsen sonido o «Ver en grande»
+      if(dentro && ((!quieto.matches && !ahorro) || v.getAttribute('src'))) juega(); else if(!dentro) v.pause(); }),{rootMargin:'200px 0px'}).observe(s);
+    // 14-oct, Macuto: solo también en móvil («que se reproduzca todo»); con «reducir movimiento» (accesibilidad) o «ahorro de datos» (14-dic) espera a que pulsen sonido o «Ver en grande»
     document.addEventListener('visibilitychange',()=>{ if(document.hidden) v.pause(); else if(dentro && v.getAttribute('src')) juega(); });
     son.addEventListener('click',()=>{ v.muted=!v.muted; if(!v.muted) v.currentTime=0; juega(); rotula(); });
     gr.addEventListener('click',()=>{ v.muted=false; v.controls=true; juega(); rotula();

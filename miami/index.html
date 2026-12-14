@@ -150,15 +150,15 @@
   </div>
   <div class="caso-tv">
     <figure>
-      <div class="caso-video"><img src="/assets/miami/miami-tv-la-voz-960.webp" width="960" height="540" alt="María Luna entrevistada en el plató de La Voz de la Mañana" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" src="/assets/miami/miami-tv-la-voz.mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <div class="caso-video"><img src="/assets/miami/miami-tv-la-voz-960.webp" width="960" height="540" alt="María Luna entrevistada en el plató de La Voz de la Mañana" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none"><source media="(max-width: 760px)" src="/assets/miami/miami-tv-la-voz-360.mp4" type="video/mp4"><source src="/assets/miami/miami-tv-la-voz.mp4" type="video/mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
       <figcaption><b>La Voz de la Mañana</b>Univision. Entrevista y un adelanto a capela de «Ni Una Noche Más».</figcaption>
     </figure>
     <figure>
-      <div class="caso-video"><img src="/assets/miami/miami-tv-despierta-960.webp" width="960" height="540" alt="María Luna canta con sus bailarinas en el plató de Despierta América" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" src="/assets/miami/miami-tv-despierta.mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <div class="caso-video"><img src="/assets/miami/miami-tv-despierta-960.webp" width="960" height="540" alt="María Luna canta con sus bailarinas en el plató de Despierta América" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none"><source media="(max-width: 760px)" src="/assets/miami/miami-tv-despierta-360.mp4" type="video/mp4"><source src="/assets/miami/miami-tv-despierta.mp4" type="video/mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
       <figcaption><b>Despierta América</b>Univision. Actuación en directo con sus bailarinas.</figcaption>
     </figure>
     <figure>
-      <div class="caso-video"><img src="/assets/miami/miami-tv-hoy-dia-960.webp" width="960" height="540" alt="María Luna canta Un verano sin ti en el plató de Hoy Día" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" src="/assets/miami/miami-tv-hoy-dia.mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <div class="caso-video"><img src="/assets/miami/miami-tv-hoy-dia-960.webp" width="960" height="540" alt="María Luna canta Un verano sin ti en el plató de Hoy Día" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none"><source media="(max-width: 760px)" src="/assets/miami/miami-tv-hoy-dia-360.mp4" type="video/mp4"><source src="/assets/miami/miami-tv-hoy-dia.mp4" type="video/mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
       <figcaption><b>Hoy Día</b>Telemundo. «Un verano sin ti», por primera vez en televisión.</figcaption>
     </figure>
   </div>
@@ -169,7 +169,7 @@
     <figure class="story"><img src="/assets/miami/miami-story-telemundo-450.webp" width="450" height="800" alt="María Luna ensaya en el plató de Telemundo, con un cámara delante" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" aria-hidden="true" src="/assets/miami/miami-story-telemundo.mp4"></video><figcaption>Conquistando Miami</figcaption></figure>
   </div>
   <div class="caso-estreno">
-    <div class="caso-video"><img src="/assets/miami/miami-estreno-ni-una-noche-960.webp" width="960" height="540" alt="María Luna en una escena del videoclip de Ni Una Noche Más" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none" src="/assets/miami/miami-estreno-ni-una-noche.mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+    <div class="caso-video"><img src="/assets/miami/miami-estreno-ni-una-noche-960.webp" width="960" height="540" alt="María Luna en una escena del videoclip de Ni Una Noche Más" loading="lazy" decoding="async"><video data-bucle muted loop playsinline preload="none"><source media="(max-width: 760px)" src="/assets/miami/miami-estreno-ni-una-noche-540.mp4" type="video/mp4"><source src="/assets/miami/miami-estreno-ni-una-noche.mp4" type="video/mp4"></video><button class="caso-sonido" type="button" aria-pressed="false">Activar sonido</button></div>
     <div>
       <h3>«Ni Una Noche Más»</h3>
       <p>El tema que María adelantó en televisión. Estreno: 30 de octubre.</p>
@@ -237,26 +237,28 @@
     [].forEach.call(document.querySelectorAll('.caso-video video'), function (v) { v.loop = false; v.controls = true; v.muted = false; });
     return;
   }
+  /* 14-dic: con «ahorro de datos» activado en el móvil no arrancan solos: se quedan en la foto hasta que tocan «Activar sonido». En el móvil (≤760 px) los clips grandes bajan en versión ligera (<source media>). */
+  var cx = navigator.connection, ahorro = !!(cx && (cx.saveData || /2g/.test(cx.effectiveType || '')));
   function juega(v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function marca(b, on) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Quitar sonido' : 'Activar sonido'; }
   [].forEach.call(document.querySelectorAll('.caso-sonido'), function (b) {
     b.addEventListener('click', function () {
       var v = b.parentNode.querySelector('video'), on = v.muted;
       [].forEach.call(document.querySelectorAll('.caso-sonido'), function (o) { if (o !== b) { o.parentNode.querySelector('video').muted = true; marca(o, false); } });
-      v.muted = !on; marca(b, on); juega(v);
+      v.muted = !on; marca(b, on); v.dataset.tocado = '1'; juega(v);
     });
   });
-  if (!('IntersectionObserver' in window)) { vs.forEach(juega); return; }
+  if (!('IntersectionObserver' in window)) { if (!ahorro) vs.forEach(juega); return; }
   var vis = [];
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target, i = vis.indexOf(v);
-      if (e.isIntersecting) { if (i < 0) vis.push(v); if (!document.hidden) juega(v); }
+      if (e.isIntersecting) { if (i < 0) vis.push(v); if (!document.hidden && (!ahorro || v.dataset.tocado)) juega(v); }
       else { if (i >= 0) vis.splice(i, 1); v.pause(); }
     });
   }, { rootMargin: '120px 0px' });
   vs.forEach(function (v) { io.observe(v); });
-  function reintenta() { vis.forEach(function (v) { if (v.paused) juega(v); }); }
+  function reintenta() { vis.forEach(function (v) { if (v.paused && (!ahorro || v.dataset.tocado)) juega(v); }); }
   ['touchend', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, reintenta, { passive: true }); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) reintenta(); });
   window.addEventListener('pageshow', reintenta);
