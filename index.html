@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="cta-dm.css?v=20261213">
 <script defer src="cta-dm.js?v=20261213"></script>
 <link rel="stylesheet" href="pie-portada.css?v=2">
-<link rel="stylesheet" href="portada-datos.css?v=20261214-6">
+<link rel="stylesheet" href="portada-datos.css?v=20261214-7">
 <!-- Movimiento (11-oct-2026): lo crítico del titular va aquí en línea; el resto (movimiento.css) se carga sin bloquear el pintado
      y movimiento.js con defer. La fuente de reserva está calibrada a Poppins 700 (detalle en movimiento.css §2). -->
 <style>
@@ -101,67 +101,6 @@
    "publisher": {
     "@id": "https://macutomusic.com/#org"
    }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "¿Cómo empiezo a trabajar con vosotros?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Por solicitud. Nos escribes por Instagram, te atiende una persona del equipo y estudiamos tu proyecto. Te vamos a contestar hasta para decirte que no, para que no te quedes esperando."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Compráis streams o usáis bots?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Nunca. Todo el crecimiento es real y orgánico. Y si una canción ya tiene bots porque otro te los metió, esa canción no la trabajamos: sabemos detectarlo y protege tu perfil."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Es seguro para mi cuenta de Spotify?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Lo que pone en riesgo un perfil son las reproducciones artificiales o compradas, y no trabajamos con ellas. Lo que decida una plataforma no depende de nadie de fuera, así que nadie honesto puede prometerte riesgo cero."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Os quedáis con mis derechos o mis masters?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Tu música sigue siendo tuya: no nos quedamos ningún porcentaje de tu máster ni de tu editorial. La única excepción sería licenciar una canción, y eso se habla aparte."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Ya tengo mánager, distribuidora o sello. ¿Puedo trabajar con vosotros?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sí. Somos compatibles con lo que ya tengas: venimos a potenciar tu equipo, no a sustituirlo."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Qué géneros trabajáis?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Música en español: urbana, latina, pop y más. Lo que miramos es la canción y el proyecto."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Trabajáis con artistas fuera de España?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sí. Trabajamos con artistas de España, Latinoamérica y Estados Unidos. La idea es ponerte delante de tus potenciales oyentes, estén donde estén."
-     }
-    }
-   ]
   }
  ]
 }
@@ -263,9 +202,9 @@
 </div></section>
 
 <!-- ============ PORTADA v2 · 14-dic-2026 (orden de Macuto) ============
-     Héroe · cifras · resultados reales · qué hacemos (3 pilares) · artistas · cómo trabajamos · visión · dudas · paso 1 ·
+     Héroe · cifras · resultados reales · qué hacemos (3 pilares) · artistas · cómo trabajamos · visión · paso 1 ·
      dónde hemos estado + ver más (sin cierre aparte, como el original). Fuera de la portada: los 19 servicios (/servicios/),
-     los testimonios (/opiniones/), «Quiénes somos» (/nosotros/) y, desde el 14-dic a las 20:27, el bloque RADAR (/radar/). Estilos nuevos: portada-datos.css (solo esta página). -->
+     los testimonios (/opiniones/), «Quiénes somos» (/nosotros/) y, desde el 14-dic a las 20:27, el bloque RADAR (/radar/) y, desde las 21:20, las dudas frecuentes (/preguntas-frecuentes/). Estilos nuevos: portada-datos.css (solo esta página). -->
 
 <!-- RESULTADOS REALES · 14-dic-2026 (Macuto, portada v2): el bloque que cerraba #artistas pasa a sección propia, justo debajo de las
      cifras. 41 capturas (14-dic: + Fresh Finds España y TRAPPERZ_MX de 2026), plegadas en escritorio a partir de la 7.ª (home.css). Orden de Macuto, por filas de 3: editoriales (arriba Fresh Finds España · helium · Oro), luego resultados grandes (TikTok · YouTube en medio · TikTok), y así hasta el final. El id es el que ya llevaba el bloque. -->
@@ -566,24 +505,9 @@
 
 <!-- (20-nov-2026) Macuto: «vamos a quitar el formulario de canción y solo dejaremos solicita acceso». Fuera la caja #envia; /envia-tu-cancion.html redirige a /solicitud.html. -->
 
-<!-- (23-nov-2026) Macuto: el FAQ no habla de precios ni da a entender que el DAP cuesta algo.
-     FAQ · acordeón nativo (como la landing de Neyver): mismo texto; «¿Cómo empiezo?» sube arriba. (24-nov-2026) Macuto: fuera «¿Cuánto cuesta?»; la web no da precios.
-     (30-nov-2026) Respuestas sacadas de los webinars de Macuto. El FAQ se cambia en DAP_Brain/DAP_Command_Center/09_Automatizaciones/web_faq_webinars/aplicar_faq.py, que lo escribe aquí, en el JSON-LD del <head> y en /preguntas-frecuentes/. -->
-<section class="sec" id="faq"><div class="wrap">
-  <div class="sec-head center reveal">
-    <span class="eyebrow" style="justify-content:center">Dudas frecuentes</span>
-    <h2>Todo lo que necesitas saber</h2>
-  </div>
-  <div class="faq-lista">
-    <details class="faq-item reveal" open><summary>¿Cómo empiezo a trabajar con vosotros?</summary><div class="faq-resp"><p>Por solicitud. Nos escribes <a href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener">por Instagram</a>, te atiende una persona del equipo y estudiamos tu proyecto. Te vamos a contestar <b>hasta para decirte que no</b>, para que no te quedes esperando.</p></div></details>
-    <details class="faq-item reveal"><summary>¿Compráis streams o usáis bots?</summary><div class="faq-resp"><p>Nunca. Todo el crecimiento es <b>real y orgánico</b>. Y si una canción ya tiene bots porque otro te los metió, esa canción no la trabajamos: sabemos detectarlo y protege tu perfil.</p></div></details>
-    <details class="faq-item reveal"><summary>¿Es seguro para mi cuenta de Spotify?</summary><div class="faq-resp"><p>Lo que pone en riesgo un perfil son las reproducciones artificiales o compradas, y no trabajamos con ellas. Lo que decida una plataforma no depende de nadie de fuera, así que nadie honesto puede prometerte riesgo cero.</p></div></details>
-    <details class="faq-item reveal"><summary>¿Os quedáis con mis derechos o mis masters?</summary><div class="faq-resp"><p>No. Tu música sigue siendo tuya: <b>no nos quedamos ningún porcentaje de tu máster ni de tu editorial</b>. La única excepción sería licenciar una canción, y eso se habla aparte.</p></div></details>
-    <details class="faq-item reveal"><summary>Ya tengo mánager, distribuidora o sello. ¿Puedo trabajar con vosotros?</summary><div class="faq-resp"><p>Sí. Somos compatibles con lo que ya tengas: venimos a <b>potenciar</b> tu equipo, no a sustituirlo.</p></div></details>
-    <details class="faq-item reveal"><summary>¿Qué géneros trabajáis?</summary><div class="faq-resp"><p>Música en español: urbana, latina, pop y más. Lo que miramos es la canción y el proyecto.</p></div></details>
-    <details class="faq-item reveal"><summary>¿Trabajáis con artistas fuera de España?</summary><div class="faq-resp"><p>Sí. Trabajamos con artistas de España, Latinoamérica y Estados Unidos. La idea es ponerte <b>delante de tus potenciales oyentes</b>, estén donde estén.</p></div></details>
-  </div>
-</div></section>
+<!-- (14-dic-2026, 21:20) Macuto: «quita el apartado de dudas frecuentes». Fuera la sección #faq y el JSON-LD FAQPage del <head>
+     (Google pide que los datos estructurados coincidan con lo que se ve). Las dudas siguen en /preguntas-frecuentes/ (botón «Dudas» del menú).
+     ⚠️ aplicar_faq.py (09_Automatizaciones/web_faq_webinars) aún escribe aquí: si se publica así, falla con «no encuentro el JSON-LD FAQPage»; adaptarlo antes de usarlo. -->
 
 <!-- (30-nov-2026) Macuto eligió la maqueta B: el DM dibujado. Estilos en cta-dm.css. Conversación de ejemplo (artista inventada), rotulada como tal. -->
 <section class="mq-cta mq-cta--dm">
@@ -592,7 +516,7 @@
     <span class="mq-cta__k">Paso 1 · Nos escribes</span>
     <h2 class="mq-cta__t">¿Tu música merece llegar más lejos?</h2>
     <p class="mq-cta__s">Cuéntanos quién eres y a dónde quieres llegar.</p>
-    <a class="mq-ig mq-ig--claro" href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener"><span class="mq-ig__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="p"/></svg></span><span class="mq-ig__txt"><b>Escríbenos</b><small>@macutomusic en Instagram</small></span><span class="mq-ig__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="mq-ig" href="https://www.instagram.com/macutomusic/" target="_blank" rel="noopener"><span class="mq-ig__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="p"/></svg></span><span class="mq-ig__txt"><b>Escríbenos</b><small>@macutomusic en Instagram</small></span><span class="mq-ig__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <figure class="mq-dm" aria-label="Ejemplo de conversación por Instagram">
       <!-- (30-nov-2026) Macuto: «esto no parece un iPhone»; marco de iPhone y conversación larga, de Spotify a la llamada 1:1 por Meet. (13-dic) Macuto: logo real, verificado junto al nombre, conversación que baja de arriba abajo como un DM real. La anima cta-dm.js. -->
