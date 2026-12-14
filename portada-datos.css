@@ -55,27 +55,26 @@
 .mq-cta{background:#17102e}
 footer.site{--pie-tinta:#17102e}
 
-/* ---------- Fondos alternos y fundido entre secciones.
-   14-dic 21:20 (Macuto): «que entre sección y sección no vayan con corte sino que sea un difuminado».
-   14-dic 21:40 (Macuto): «pule más el difuminado; la primera sección es blanco y la última morado oscuro, cuadra los demás para que vayan
-   bien en orden». Alternancia estricta de 10 tramos, empieza en blanco y acaba en morado oscuro:
-     héroe+cifras · RESULTADOS · qué hacemos · ARTISTAS · cómo · VISIÓN · paso 1 · EVENTOS · ver más · PIE
-   (paso 1 deja la lavanda de las 21:20 y vuelve al blanco; «Dónde hemos estado» pasa a oscuro).
-   Fundido: el mismo morado de la marca (skill impeccable, leída como referencia: degradado tonal, nada de morado-azul genérico).
-   Las paradas salen de OKLCH, del blanco #fdfcff a la tinta #17102e, con curva smootherstep (entra y sale sin borde visible) y un punto
-   de croma a media altura para que pase por lavanda y no por gris. Calculadas con Python, todas dentro de gama sRGB.
-   Vive en el borde de la sección oscura, que gana ese aire en el relleno: el texto empieza siempre sobre morado ya oscuro. ---------- */
-:root{--mqd-osc:#17102e;--mqd-f:clamp(96px,10vw,160px);
-  --mqd-paradas:#fdfcff 0%,#fcfbff 8.3%,#f5f1fb 16.7%,#e5ddf4 25%,#cbbfe7 33.3%,#aa99d3 41.7%,#8572b5 50%,#614f8f 58.3%,#423469 66.7%,#2b214b 75%,#1e1638 83.3%,#18112f 91.7%,#17102e 100%}
-.mqd-oscura,.vision{background:
-    linear-gradient(to bottom,var(--mqd-paradas)) top/100% var(--mqd-f) no-repeat,
-    linear-gradient(to top,var(--mqd-paradas)) bottom/100% var(--mqd-f) no-repeat,
-    var(--mqd-osc)}
-footer.site.pie{background:linear-gradient(to bottom,var(--mqd-paradas)) top/100% var(--mqd-f) no-repeat,var(--mqd-osc);
-  padding-top:calc(var(--mqd-f) + var(--pie-aire) * .5)}
-.mqd-oscura{padding-block:calc(var(--mqd-f) + 24px)}
-.vision{padding-block:var(--mqd-f)}
-.stats-band{border-bottom:0}  /* la línea de las cifras se veía encima del fundido de Resultados */
+/* ---------- Blanco y morado oscuro sin corte: PANELES FLOTANTES (14-dic 22:00).
+   Macuto: «perfecciona el difuminado, no es tan pro; mira otras páginas web, el fondo». Revisadas a 1440×900 Universal, Sony, Warner,
+   Interscope, AWAL, Apple, Stripe, Linear y Spotify for Artists: NINGUNA usa un degradado largo de blanco a oscuro (se lee como un filtro
+   y hace bandas). Las majors cortan en seco; Apple y Linear ponen lo oscuro en un PANEL redondeado separado del borde de la pantalla,
+   y AWAL y Linear le dan url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"). Aquí: cada sección oscura es un panel (margen lateral, esquinas de 20-40 px, sombra morada muy suave)
+   con un brillo morado arriba y grano fino (ruido SVG en modo overlay: no aclara ni oscurece la media, quita la pinta de plano digital);
+   el pie sube como una lámina con las esquinas de arriba redondeadas, para acabar en morado oscuro.
+   Orden (21:40, «la primera blanco y la última morado oscuro»): héroe+cifras · RESULTADOS · qué hacemos · ARTISTAS · cómo · VISIÓN ·
+   paso 1 · EVENTOS · ver más · PIE. overflow:clip (no hidden) recorta las esquinas sin romper el sticky de la visión.
+   Sustituye al fundido de las 21:20/21:40. ---------- */
+:root{--mqd-osc:#17102e;--mqd-borde:clamp(8px,1.8vw,28px);--mqd-radio:clamp(20px,2.6vw,40px);
+  --mqd-grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.mqd-oscura,.vision{margin-inline:var(--mqd-borde);border-radius:var(--mqd-radio);overflow:clip;
+  background:var(--mqd-grano),radial-gradient(75% 60% at 50% 0%,rgba(94,23,235,.28),rgba(94,23,235,0) 72%),var(--mqd-osc);
+  background-size:240px 240px,auto,auto;background-blend-mode:overlay,normal,normal;
+  box-shadow:0 50px 110px -60px rgba(94,23,235,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+footer.site.pie{border-radius:var(--mqd-radio) var(--mqd-radio) 0 0;
+  background:var(--mqd-grano),radial-gradient(70% 70% at 50% 0%,rgba(94,23,235,.24),rgba(94,23,235,0) 72%),var(--mqd-osc);
+  background-size:240px 240px,auto,auto;background-blend-mode:overlay,normal,normal}
+.stats-band{border-bottom:0}
 
 /* Paso 1 sobre blanco: texto en tinta, botón morado como el de la cabecera (index.html: mq-ig sin --claro). */
 .mq-cta.mq-cta--dm{background:var(--bg);color:var(--ink)}

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="cta-dm.css?v=20261213">
 <script defer src="cta-dm.js?v=20261213"></script>
 <link rel="stylesheet" href="pie-portada.css?v=2">
-<link rel="stylesheet" href="portada-datos.css?v=20261214-8">
+<link rel="stylesheet" href="portada-datos.css?v=20261214-9">
 <!-- Movimiento (11-oct-2026): lo crítico del titular va aquí en línea; el resto (movimiento.css) se carga sin bloquear el pintado
      y movimiento.js con defer. La fuente de reserva está calibrada a Poppins 700 (detalle en movimiento.css §2). -->
 <style>
@@ -476,9 +476,10 @@
     let cerca=!('IntersectionObserver' in window);
     addEventListener('scroll',()=>{ if(!raf && cerca && anima.matches) raf=requestAnimationFrame(pinta); },{passive:true});
     addEventListener('resize',pinta); anima.addEventListener('change',pinta); pinta();
-    // 14-dic: en el móvil (≤760 px) o con «ahorro de datos», el vídeo de 540 (7,8 MB) y el póster de 640 en vez del 720 (14,4 MB) y el póster de 1280
+    // 14-dic 22:00, Macuto: «el vídeo que se reproduce, que sea en la máxima calidad». El de 720 (el mejor que hay) también en el móvil;
+    // el de 540 y el póster de 640 quedan SOLO para quien activa «ahorro de datos» o va en 2G. Antes (14-dic, auditoría móvil) el móvil llevaba el de 540.
     const cx=navigator.connection, ahorro=!!(cx && (cx.saveData || /2g/.test(cx.effectiveType||'')));
-    const ligero=()=>ahorro || matchMedia('(max-width: 760px)').matches;
+    const ligero=()=>ahorro;
     // el póster (60 KB) se pide algo más de una pantalla antes de llegar, no al cargar la portada
     const poster=()=>{ if(v.dataset.poster && !v.getAttribute('poster')) v.poster=(ligero() && v.dataset.posterMovil) || v.dataset.poster; };
     if('IntersectionObserver' in window){
