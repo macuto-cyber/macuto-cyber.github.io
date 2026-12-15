@@ -482,7 +482,9 @@
     const ligero=()=>ahorro;
     // 14-dic 22:50, Macuto: «aumenta la calidad del vídeo a full HD». 1080 (re-escalado del 720 con lanczos y algo de enfoque, 31 MB: no hay máster
     // mayor) en pantallas de más de 760 px; 720 en el móvil, donde el vídeo mide como mucho ~1170 píxeles reales; 540 con ahorro de datos o 2G.
-    const fuente=()=>ahorro ? (v.dataset.srcAhorro || v.dataset.srcMovil) : matchMedia('(max-width: 760px)').matches ? v.dataset.srcMovil : v.dataset.src;
+    // 15-dic 02:35, Macuto: «haz que reproduzca el video en maxima calidad». El de 1080 también en el móvil (hasta ahora, el de 720: 14 MB frente a 31).
+    // El de 540 sigue SOLO para «ahorro de datos» o 2G; el de 720 (data-src-movil) queda de reserva de ese caso.
+    const fuente=()=>ahorro ? (v.dataset.srcAhorro || v.dataset.srcMovil) : v.dataset.src;
     // el póster (60 KB) se pide algo más de una pantalla antes de llegar, no al cargar la portada
     const poster=()=>{ if(v.dataset.poster && !v.getAttribute('poster')) v.poster=(ligero() && v.dataset.posterMovil) || v.dataset.poster; };
     if('IntersectionObserver' in window){
