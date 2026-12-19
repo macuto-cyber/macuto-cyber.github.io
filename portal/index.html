@@ -177,7 +177,7 @@
 (function () {
   'use strict';
   // API del portal (M5, Tailscale Funnel). En local (localhost) se puede pasar ?api=http://127.0.0.1:8798 para probar.
-  var API = 'https://macbook-air-de-macuto-1.tail182370.ts.net:8443';
+  var API = 'https://macuto-music.tail182370.ts.net:8443';
   var q = new URLSearchParams(location.search);
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && q.get('api')) API = q.get('api');
 
